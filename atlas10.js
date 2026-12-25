@@ -102,7 +102,7 @@ const labels10=['Voyage de Luffy','Histoire du monde','Siècle oublié','Personn
 const tips10=['Avance d’escale en escale avec les flèches. Retrouve les épisodes et les personnages sous la frise.','Choisis une époque ou suis un protagoniste. Les retours en arrière sont replacés à la date des faits.','Choisis un dossier pour séparer les révélations du manga des points à vérifier.','Cherche un nom ou un équipage. Ouvre un portrait pour consulter les affiliations et les liens de famille.','Filtre par type de pouvoir ou cherche le porteur du fruit.','Choisis une mer ou cherche un lieu pour retrouver son histoire.','Choisis une escale puis zoome pour suivre la route. Les positions sont schématiques.','Tape un numéro ou choisis un arc pour retrouver la scène et ses conséquences.','Choisis un peuple pour voir ses particularités et les personnages connus.','Compare les indices et retrouve les passages qui les relient.','Choisis une créature pour retrouver son habitat et ses apparitions.','Retrouve les armes antiques, les navires et les objets transmis.','Compare deux scènes pour comprendre ce que la seconde révèle sur la première.','Retrouve les précisions de l’auteur et vérifie leur origine dans les volumes.','Toutes les rubriques sont regroupées par usage. Une recherche accepte aussi un épisode ou un nom japonais romanisé.','Compare les transformations successives et leurs limites.','Compare les grades, les propriétaires et le parcours des lames.','Chaque piste expose les indices, les objections et ce qui permettrait de conclure.','Retrouve le sens des témoignages et les chapitres correspondants.','Localise les pierres et distingue les textes connus des inscriptions encore cachées.','Choisis un repère pour agrandir une zone, puis compare les motifs qui se répondent.','Les événements de chaque vie sont classés dans leur ordre historique.','Lis les extraits japonais, leur traduction et le détail des scènes.']
 nav.push('Accueil');links.push('accueil')
 const directory10=()=>`<div class=directory10>${groups10.map(([title,ids])=>`<div><h3>${title}</h3>${ids.map(i=>`<button onclick="route(${i})">${labels10[i]} <span>›</span></button>`).join('')}</div>`).join('')}</div>`
-function menu10(){if(studio.locked())return route(38);show('Sommaire de l’atlas',`<div class=shortcuts>${entry('Accueil',into(23))}${entry('Chercher dans tout le site','searchAll()')}${entry('Explorer en images',into(14))}</div>${directory10()}`)}
+function menu10(){compass12.menu()}
 function jump10(i,a){
  let el=$('crumb10')
  el.hidden=i===23
@@ -110,8 +110,8 @@ function jump10(i,a){
  let sub=({1:themes10[a-7]||epochs[a-1],17:ideas[a-1]?.[1],20:marks[a-1]?.[2],21:cast[a-1]?.[0],22:readings[a-1]?.[1],19:relics[a-1]?.[0],18:words[a-1]?.[1]})[i]
  document.title=(sub||labels10[i])+' · Atlas de Grand Line'
  if(i===23)return
- el.innerHTML=`<div class=line10><button onclick="route(23)">Accueil</button><span>›</span><button onclick="menu10()">${group?.[0]||'Sommaire'}</button><span>›</span><button onclick="route(${i})">${labels10[i]}</button>${sub?'<span>›</span><b>'+sub+'</b>':''}</div>
- <details class=help10><summary>Mode d’emploi</summary><p>${tips10[i]}</p><div class=shortcuts>${(group?.[1]||[0,1,20]).filter(k=>k!==i).map(k=>entry(labels10[k],into(k))).join('')}</div></details>`
+ const j=compass12.owner(i),section=i===40?compass12.paths[a][0]:labels10[i]
+ el.innerHTML=`<div class=line10><button onclick="route(23)">Accueil</button>${j<0?'':'<span>›</span><button onclick="route(40,'+j+')">'+compass12.paths[j][0]+'</button>'}<span>›</span><button onclick="route(${i},${i===40?a:0})">${section}</button>${sub?'<span>›</span><b>'+sub+'</b>':''}</div>${compass12.intro(i)}`
 }
 function searchFor10(s){searchAll();$('needle').value=s;$('needle').oninput()}
 function start10(){
@@ -119,11 +119,12 @@ function start10(){
  <section class=mast10><div><div class=kicker10>ONE PIECE &nbsp; ✦ &nbsp; L’ENCYCLOPÉDIE DES FANS</div>
  <h1>Atlas de Grand Line</h1><p>Suis la route de Luffy, remonte le temps et relie les indices du manga et de l’anime.</p>
  <form onsubmit="searchFor10($('mainSearch10').value);return false"><input id=mainSearch10 aria-label="Recherche dans tout l’atlas" placeholder="Personnage, île, épisode, mystère…"><button>Rechercher</button></form>
- <div class=popular10>${['Joy Boy','Nika','Shanks','Ponéglyphes'].map(x=>`<button onclick="searchFor10('${x}')">${x}</button>`).join('')}</div></div></section>
- <div class=inside10>${studio.quick11()}<div class=starthead10><h2>Par où commencer ?</h2><button onclick="menu10()">Toutes les rubriques ↗</button></div>
+ <button class=protect12 onclick="route(38)">Limiter les spoilers selon ma progression →</button></div></section>
+ <div class=inside10><div class=starthead10><h2>Par où commencer ?</h2></div>
+ ${compass12.cards()}
+ <details class=deep12><summary>Accès directs aux dossiers et aux collections</summary>
  <div class=starts10>${[[0,'stills/194.webp','Le voyage de Luffy',track.length+' étapes','Suis les escales, les combats et les recrutements.'],[1,'stills/967.webp','L’histoire du monde',dates.length+' événements','Remonte aux origines et suis Roger, Rocks ou Teach.'],[20,'elbaf.webp','La fresque d’Elbaf','26 repères','Examine le dessin et la théorie du soleil volé.']].map(([i,img,t,k,d])=>`<button onclick="route(${i})">${picture(img,t)}<div><small>${k}</small><strong>${t} <span>→</span></strong><p>${d}</p></div></button>`).join('')}</div>
  <h2>À toi de mener l’enquête</h2><div class=starts10>${[[24,'elbaf.webp','Le tableau d’enquête','Déplace les indices et dessine tes propres liens.'],[27,'lore/moon-4.webp','Le dossier lunaire','Des automates d’Ener aux deux Minks.'],[32,'stills/485.webp','Le journal du monde','Compare les unes avec les faits.']].map(([i,p,t,d])=>`<button onclick="route(${i})">${picture(p,t)}<div><small>À explorer</small><strong>${t} →</strong><p>${d}</p></div></button>`).join('')}</div><h2>Explorer l’atlas</h2>${directory10()}
  <div class=shortcuts>${entry('Les D.échus',into(17,1))}${entry('Le soleil volé',into(17,21))}${entry('Les deux Minks',into(20,10))}${entry('Shanks et Teach',into(1,12))}${entry('Sources et méthode','sources()')}</div>
- </div></div>`
+ </details>${compass12.handy()}</div></div>`
 }
-document.querySelector('nav').innerHTML=[[23,'Accueil'],[0,'Voyage'],[1,'Histoire'],[20,'Fresque'],[17,'Théories'],[3,'Personnages'],[39,'Enquêter']].map(([i,t])=>`<button data-page="${i}" onclick="route(${i})">${t}</button>`).join('')

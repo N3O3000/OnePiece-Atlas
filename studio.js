@@ -231,7 +231,7 @@ function note([i,a]){
  $('write11').onclick=()=>{let t=$('memoText').value.trim();if(t)journal[key]=t;else delete journal[key];save('notes',journal);modal.close();if(current===35)notebook()}
 }
 function notebook(){
- put(`<div class=box11><h2>Favoris</h2>${saved.map(([i,a,t],k)=>`<p><a href="#${key11(i,a)}">${safe(t)} · ${labels10[i]}</a> ${btn('Retirer','rm'+k)}</p>`).join('')||'Choisis ☆ Enregistrer sur une page.'}
+ put(`<div class=box11><h2>Mes réponses</h2><p>Les réponses au questionnaire ont leur propre téléchargement. Tu peux reprendre au premier sujet laissé en attente.</p>${goTo(41,40,'Reprendre le questionnaire')}</div><div class=box11><h2>Favoris</h2>${saved.map(([i,a,t],k)=>`<p><a href="#${key11(i,a)}">${safe(t)} · ${labels10[i]}</a> ${btn('Retirer','rm'+k)}</p>`).join('')||'Choisis ☆ Enregistrer sur une page.'}
  ${[...saved9].map(j=>goTo(22,j,readings[j-1][1])).join('')}<h2>Notes personnelles</h2>${Object.entries(journal).map(([k,v],i)=>`<h3><a href="#${k}">${k}</a></h3><p class=memo11>${safe(v)}</p>${btn('Modifier','edit'+i)}`).join('')||'Utilise le bouton Prendre une note pendant ta lecture.'}
  <h3>Tableaux</h3>${Object.keys(boards).map((v,i)=>btn(v,'board'+i)).join('')}</div>
  <div class=box11><h2>Transférer sur un autre appareil</h2><p>L’export contient tes notes privées, tes tableaux et tes favoris. Conserve-le dans un dossier personnel. L’import fusionne les favoris et reprend les notes et tableaux du même nom.</p>
@@ -327,7 +327,9 @@ function guard(){
 function index11(){return cardsOf(sections.slice(0,-1).map(([s,t,d,p],i)=>card(24+i,0,t,p,'Atlas · '+(i+1),d)))}
 const quick11=()=>`<div class=quick11>${[24,25,26,6,30,32,35,38,39].map(i=>goTo(i)).join('')}</div>`
 function page(i,a){
- pages.innerHTML=`<div class="reading lab11">${limit?'':quick11()}<h1>${labels10[i]}</h1><p class=lead>${tips10[i]}</p><div id=lab11></div></div>`
+ if(i===40)return compass12.hub(a)
+ if(i===41)return compass12.interview(a)
+ pages.innerHTML=`<div class="reading lab11"><h1>${labels10[i]}</h1><p class=lead>${tips10[i]}</p><div id=lab11></div></div>`
  if(i===24)return board()
  if(i===26)return symbols(a)
  if(i===29)return family(a)
@@ -343,7 +345,8 @@ function page(i,a){
 function moreSearch(add){
  for(let [i,list] of [[25,mysteries],[27,moon],[28,science],[30,fights],[31,groups],[32,news],[33,echoes]])list.forEach((v,j)=>add(v[0],into(i,j+(i===31?0:1)),labels10[i],v.slice(2).join(' ')))
 }
-function bounds(){return [track.length,13,12,cast.length+1,1,1,48,21,18,6,71,46,25,11,4,13,6,ideas.length+1,words.length+1,rocks.length+1,marks.length+1,cast.length+1,readings.length+1,1,1,mysteries.length+1,9,moon.length+1,science.length+1,cast.length+1,fights.length+1,new Set([...groups.map(v=>v[0]),...clubs.flatMap(v=>v.map(t=>t[0]))]).size,news.length+1,echoes.length+1,1,1,1,10000,1,1]}
+let bounds12
+function bounds(){return bounds12??=[track.length,13,12,cast.length+1,1,1,48,21,18,6,71,46,25,11,4,13,6,ideas.length+1,words.length+1,rocks.length+1,marks.length+1,cast.length+1,readings.length+1,1,1,mysteries.length+1,9,moon.length+1,science.length+1,cast.length+1,fights.length+1,new Set([...groups.map(v=>v[0]),...clubs.flatMap(v=>v.map(t=>t[0]))]).size,news.length+1,echoes.length+1,1,1,1,10000,1,1,4,41]}
 register('light',()=>{save('light',!get('light',false));prefs();guard()})
 register('read',()=>{save('read',!get('read',false));prefs();guard()})
 register('off',()=>{limit=null;save('limit',null);route(23)})
@@ -354,15 +357,17 @@ function init(){
  document.addEventListener('click',e=>{let k=e.target.closest('[data-do]')?.dataset.do;if(k&&Object.hasOwn(actions,k))actions[k]()})
  window.addEventListener('beforeinstallprompt',e=>{install=e;if(current===38)guard()})
  if(location.protocol==='https:'&&'serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{})
- document.querySelector('.menu10').onclick=()=>{if(limit)return route(38);show('Sommaire',directory10());modal.classList.add('side11')}
+ 
  modal.addEventListener('close',()=>modal.classList.remove('side11'))
  document.addEventListener('keydown',e=>{if(!limit&&e.key==='/'&&!modal.open&&!['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)){e.preventDefault();searchAll()}})
 }
 function after(i,a){
+ document.querySelectorAll('header nav button').forEach((el,k)=>el.classList.toggle('here12',k===(i===23?0:1+(i===40?a:compass12.owner(i)))))
+
  prefs()
- if(i!==23&&!limit){
- document.getElementById("star11")?.parentElement?.remove()
- $('crumb10').insertAdjacentHTML('beforeend',`<div class=navtools11><button id=star11>☆</button><button id=memo11>Prendre une note</button>${goTo(35)}${goTo(38)}</div>`)
+ if(![23,40,41].includes(i)&&!limit){
+ $('crumb10').querySelector('.actions12menu')?.remove()
+ $('crumb10').insertAdjacentHTML('beforeend',`<details class=actions12menu><summary>Mes outils</summary><div class=navtools11><button id=star11>☆</button><button id=memo11>Prendre une note</button>${goTo(35)}${goTo(38)}</div></details>`)
  bookmarks()
  }
  if(i===6)map()
@@ -378,6 +383,103 @@ function after(i,a){
 }
 return {bookmarks,init,page,after,moreSearch,bounds,quick11,locked:()=>!!limit}
 })()
+const compass12=(()=>{
+const paths=[
+['Suivre l’histoire','stills/967.webp','Choisis une escale, un événement du passé ou un épisode.','Deux dates peuvent appartenir à la même scène. La première indique quand les faits se produisent dans le monde de One Piece. La seconde indique quand le lecteur les découvre. Pour suivre Luffy, commence par son voyage. Pour reconstituer le passé de Roger, ouvre plutôt l’histoire du monde.',[['Récit et chronologie',0,1,7],['Comprendre une scène',12,33,30,32],['Retrouver une parole',18,22,13]]],
+['Explorer le monde','sea.webp','Retrouve une île, un personnage, un pouvoir ou un objet.','Choisis un point de départ. Sur une île, demande-toi qui gouverne et qui y vivait avant. Pour un personnage, distingue sa famille, son équipage et les personnes dont il poursuit le rêve. Tu peux aussi partir d’un objet et suivre ses propriétaires successifs.',[['Lieux et habitants',6,5,8,10],['Personnages et alliances',3,21,29,31,34],['Pouvoirs et équipement',4,15,16,11,28]]],
+['Enquêter','elbaf.webp','Examine la fresque, les pierres et les théories sur le D.','Commence par une question précise, puis cherche une scène qui pourrait contredire ton idée. Par exemple, si la machine de la fresque alimente une arme, où le dessin montre-t-il le passage de l’énergie entre les deux ? Garde séparés le détail visible, le récit d’un témoin et ta propre interprétation.',[['Les grandes énigmes',20,2,17],['Textes et civilisations',19,27,9,25],['Comparer les indices',26,24]]],
+['Mes outils','stills/194.webp','Retrouve tes écrits, tes réglages et les contributions.','Les notes et les réponses aux questions restent dans ton navigateur. Tu peux les relire et les télécharger. Pour présenter une idée publiquement, passe par la communauté.',[['Espace personnel',35,41,38],['Participer',36,37],['Tous les dossiers',14,39]]]]
+const texts=`0|Pourquoi s’arrêter ici ?|Chaque escale change ce que l’équipage est capable de faire. Au Baratie, Luffy cherche un cuisinier. Pour comprendre pourquoi Sanji hésite à partir, il faut aussi regarder ce qu’il doit à Zeff. Le même départ peut ainsi résoudre un problème à bord et ouvrir une vieille blessure à terre.|Quelle escale a changé le rôle d’un membre à bord ? Quel départ aurait pu ne jamais avoir lieu, et pourquoi ?
+1|Comment dater un souvenir ?|La rencontre entre Shanks et Teach dont témoigne la cicatrice appartient au passé. La scène où Shanks met Barbe Blanche en garde montre surtout ce que cette blessure signifie pour lui bien plus tard. Le témoignage donne un ordre entre les événements, sans fournir à lui seul un jour précis.|Quel événement mal daté veux-tu situer en priorité ? Quels faits certains placerais-tu juste avant et juste après ?
+2|Pourquoi le vide compte-t-il ?|Imagine deux archives séparées par un siècle manquant. D’un côté subsistent des traces d’une civilisation. De l’autre, une institution a le pouvoir d’interdire les recherches. Entre les deux, il faut encore expliquer la guerre, le sort des vaincus et le choix de ceux qui ont confié leur mémoire à la pierre.|Qui aurait eu intérêt à conserver une trace de la guerre ? Que craignait-on que les générations suivantes découvrent ?
+3|Par quel personnage commencer ?|Entre dans le récit par une décision. Robin choisit de protéger ses proches en s’éloignant d’eux. Pour comprendre ce choix, reviens à Ohara, puis regarde ce qui change à Enies Lobby quand ses amis refusent de la laisser partir. La fiche sert à retrouver les témoins de chaque étape.|Quel personnage secondaire mérite une biographie plus longue ? Quelle scène révèle le mieux sa motivation ?
+4|À qui appartient la technique ?|Un fruit transmet une capacité. Le combattant invente un usage adapté à son corps et à son expérience. Avec le pouvoir de séparation de Baggy, par exemple, résister aux lames et déplacer des parties de son corps répondent à deux problèmes différents. Cherche aussi ce que l’adversaire peut encore atteindre.|Quel fruit est sous-estimé selon toi ? Dans quelle situation un autre porteur l’utiliserait-il différemment ?
+5|Une île, plusieurs histoires|À Alabasta, le manque d’eau touche la population avant que les habitants comprennent les manœuvres politiques qui l’aggravent. Pour lire une fiche de pays, suis d’abord une ressource comme l’eau, puis regarde qui en contrôle l’accès et sur qui retombent les soupçons.|De quel pays voudrais-tu raconter la vie quotidienne ? Qui y gagne ou y perd après le passage des pirates ?
+6|Comment lire la carte ?|Red Line coupe la route maritime de Grand Line, bordée par les Calm Belts. Pour comprendre le passage vers le Nouveau Monde, compare le trajet autorisé au-dessus du continent et la plongée vers l’île des Hommes-Poissons. La carte schématise les trajets. Le relief du curseur marin est une simulation inventée.|Quel trajet te paraît difficile à comprendre ? Quelles étapes et quels obstacles voudrais-tu pouvoir suivre sur la carte ?
+7|Que chercher dans un épisode ?|Repère la personne qui détient une information au début, puis celle qui la possède à la fin. Un spectateur peut avoir vu une trahison pendant que l’équipage continue à faire confiance au traître. Ce décalage explique parfois plusieurs épisodes de décisions apparemment absurdes.|Quel épisode veux-tu revoir scène par scène ? Quelle information y passe facilement inaperçue ?
+8|Comment présenter un peuple ?|Distingue les particularités physiques, les traditions et les choix politiques. Chez les Minks, le Sulong aide à comprendre l’importance de la pleine lune. Le refus de livrer Raizo raconte autre chose, une fidélité collective dont il faut rechercher l’origine dans les liens avec Wa.|Pourquoi vois-tu deux Minks sur la fresque aux repères 10 et 12 ? Que représente chacun selon toi ?
+9|Le trésor et le bon moment|Le rire de Roger et le constat que son équipage est arrivé trop tôt posent deux questions différentes. Une explication du One Piece devrait rendre compte de la réaction des voyageurs et dire ce qui empêchait d’agir immédiatement. Essaie de faire fonctionner ton idée avec ces deux contraintes.|Que trouve-t-on physiquement à Laugh Tale selon toi ? Pourquoi Roger aurait-il ri, et que manquait-il à son époque ?
+10|Comment distinguer les créatures ?|À Little Garden, les dinosaures renseignent sur l’isolement de l’île. À Impel Down, la présence d’une bête à un étage précis invite à étudier le rôle que la prison lui impose. À Punk Hazard, il faut également rechercher les traces d’intervention scientifique. L’apparence seule ne suffit pas à classer un spécimen.|Quelle bête de Little Garden, d’Impel Down ou d’un laboratoire manque de détails ? Quel comportement faut-il illustrer ?
+11|Pourquoi suivre les objets ?|Un chapeau prêté crée une promesse de retrouvailles. Des plans transmis de maître à élève confient une responsabilité à ceux qui les conservent. Pour chaque objet, distingue son usage immédiat, la personne qui le transmet et les conditions dans lesquelles il pourrait être rendu ou détruit.|Quel objet pourrait devenir décisif à la fin ? Qui doit le posséder, savoir l’utiliser ou y renoncer ?
+12|Pourquoi rapprocher deux épisodes ?|Quand une vieille promesse est racontée par une seconde personne, demande-toi ce qu’elle ajoute. Laboon donne d’abord un visage à l’attente. Le passé de Brook explique ensuite ce que le retour aurait coûté à ceux qui étaient partis. Relire la première rencontre transforme la promesse de Luffy.|Quelles scènes éloignées voudrais-tu mettre côte à côte ? Quel détail de la seconde change le sens de la première ?
+13|Qui parle exactement ?|Une parole d’un personnage exprime ce qu’il sait, croit ou veut faire croire. Une réponse signée par Oda dans un SBS appartient à un autre contexte. Pour retrouver sa portée, conserve la question du lecteur, le tome et le ton de la réponse, surtout quand elle contient une plaisanterie.|Quelle déclaration d’Oda aimerais-tu retrouver ? Te souviens-tu du support ou de la question qui lui était posée ?
+14|Trouver le bon dossier|Si tu connais un nom, commence par la recherche. Si tu as seulement un souvenir visuel, ouvre une collection illustrée. Pour un mystère dont tu ignores le nom, choisis une scène et note les personnages présents, les objets visibles et la question qui reste ouverte.|Que tapes-tu spontanément quand tu arrives ici ? Quelle page cherches-tu encore trop longtemps ?
+15|Qu’est-ce qui a changé ?|Pour chaque transformation, identifie le problème que la précédente ne résolvait pas. Compare ensuite la vitesse, la portée, la durée et les effets sur le corps. Deux formes peuvent coexister parce que l’une économise les forces nécessaires pour utiliser l’autre au moment décisif.|Quelles formes veux-tu comparer en images ? Quelle limite du pouvoir est essentielle à tes yeux ?
+16|À quoi tient la valeur d’une lame ?|Une lame peut avoir un grade renommé et une importance intime très différente. Pour Zoro, Wadō Ichimonji porte la mémoire de Kuina. Une comparaison utile suit aussi la façon dont le sabreur apprend à maîtriser une arme et les moments où il refuse de s’en séparer.|Quelle lame a l’histoire la plus intrigante ? Quel lien fais-tu entre son forgeron, ses porteurs et sa maîtrise ?
+17|La piste des D.échus|Dans cette hypothèse, renoncer à vivre au sommet serait devenu un signe d’infériorité aux yeux des vainqueurs. La famille de Lili fournit le point de départ. La difficulté consiste à expliquer comment une décision politique aurait pu laisser la même initiale dans des lignées aux ambitions opposées. Le jeu de mots français donne un titre à la théorie. Il ne prouve pas l’origine du D.|Le D. était-il un nom choisi, une insulte imposée ou un signe plus ancien ? Comment expliquerais-tu Teach dans cette lecture ?
+18|Que sait le témoin ?|Quand un personnage raconte la vie de Roger, situe d’abord sa rencontre avec lui. Un membre de son équipage peut décrire une traversée à laquelle il a participé. Un adversaire aura parfois mieux vu ses choix au combat. Le point de vue indique les limites du témoignage.|Quel témoignage sur Roger ou Joy Boy te paraît incomplet ? Qu’est-ce que son auteur pourrait ignorer ou dissimuler ?
+19|Comment suivre une inscription ?|Commence par distinguer la pierre, son emplacement et le message qu’un lecteur en rapporte. À Skypiea, le texte ancien et la trace laissée par le passage de Roger se côtoient. Les attribuer à la même époque effacerait justement ce que ce lieu raconte de deux voyages séparés.|Quelle pierre veux-tu traiter en premier ? Quel rapprochement fais-tu entre son emplacement, ses gardiens et son contenu ?
+20|Comment lire les deux côtés de l’arbre ?|Essaie de suivre les étoiles jusqu’aux engrenages à droite, puis regarde le soleil dans la main de la créature à gauche. Le lien entre les scènes dépend d’une hypothèse sur le sens du temps. L’arbre pourrait séparer deux époques ou simplement deux lieux. Cherche le détail qui permettrait de choisir.|Quel indice donne le sens de lecture de la fresque ? Que signifie pour toi le motif commun au bouclier et à la voile ?
+21|Reconstruire une vie|Une biographie peut commencer longtemps avant la première apparition. Pour un personnage comme Brook, la période passée seul en mer éclaire autant ses habitudes que son histoire avec les Rumbar Pirates. Cherche les périodes où le récit saute plusieurs années et distingue les conséquences visibles de ce qu’on ignore encore.|Quelle période de la vie d’un personnage veux-tu approfondir ? Quelle rencontre explique le mieux ce qu’il est devenu ?
+22|Comment interpréter une phrase ?|Note à qui elle est adressée et ce que cette personne croit à cet instant. Une promesse faite en privé change de portée si elle est répétée devant un équipage. Deux traductions peuvent aussi privilégier des nuances différentes. Reviens à la scène avant de fonder une théorie sur un mot.|Quelle phrase te revient en tête ? Qui la prononce, devant qui, et quel mot te semble décisif ?
+23|Comment veux-tu parcourir l’Atlas ?|L’histoire suit les événements, le monde rassemble les fiches et les enquêtes permettent de confronter les indices. Si tu souhaites éviter les révélations, fixe ta limite de lecture avant de parcourir les dossiers.|Qu’est-ce qui t’a donné envie de créer ce site ? Que devrait comprendre un nouveau visiteur dès sa première minute ?
+24|Comment construire une enquête ?|Commence avec deux indices et écris une seule raison de les relier. Pour passer de la machine aux étoiles à la Mother Flame, il faut supposer qu’elles remplissent une fonction comparable. Ajoute ensuite ce qui fragilise cette idée. Le dessin ne nomme aucune source d’énergie.|Quelle liaison te semble la plus solide dans le tableau du soleil volé ? Quelle autre retirerais-tu si une seule observation changeait ?
+25|Comment reconnaître une bonne piste ?|Pour le rêve de Luffy, essaie de prédire les réactions des personnes qui l’entendent. Une idée qui paraît à la fois enfantine, immense et difficile à réaliser expliquerait des réactions différentes. Il reste à justifier pourquoi devenir roi des pirates aiderait à la réaliser.|Comment Luffy formulerait-il son rêve selon toi ? En quoi aurait-il besoin de devenir roi pour le réaliser ?
+26|Comparer sans forcer la ressemblance|Le bouclier et la voile offrent un bon test. Observe d’abord le nombre de points et leur disposition. Superpose ensuite les images en gardant les proportions. Si le rapprochement exige de masquer plusieurs détails, envisage deux motifs voisins plutôt qu’un emblème identique.|Quels symboles comparerais-tu ensuite ? Quelle différence pourrait invalider le rapprochement ?
+27|Que relie vraiment la Lune ?|La destination d’Ener, les automates et la transformation des Minks donnent trois raisons de regarder vers le ciel. Chacune apporte une information différente sur un lieu, un savoir technique ou un phénomène biologique. Leur coexistence laisse ouverte la question d’une origine commune.|Quel lien précis vois-tu entre Ener, les Minks et les peuples ailés ? Que devrait révéler un retour d’Ener ?
+28|D’où vient l’énergie ?|Sépare l’appareil, son alimentation et la personne qui peut l’activer. Pour la Mother Flame, demande-toi ce que permet un échantillon et ce qu’exigerait une utilisation répétée. Cette distinction permet d’imaginer pourquoi une puissance politique voudrait préserver une installation tout en faisant taire des chercheurs.|Que fait la machine du repère 26 selon toi ? D’où viennent les étoiles, qui les transporte et que deviennent-elles ?
+29|Quelle famille regarder ?|Luffy, Ace et Sabo choisissent de devenir frères. Leur engagement permet de suivre une transmission qui ne passe pas par le sang. Dans un arbre, garde séparées la filiation, l’éducation et les promesses. Un même personnage peut appartenir à plusieurs de ces histoires.|Quelle lignée reste la plus difficile à reconstituer ? Quels liens choisis ont autant de poids que la parenté ?
+30|À quel moment le combat bascule-t-il ?|Dans l’affrontement entre Law et Teach, regarde d’abord où se déroule la bataille et ce que savent faire les équipages en mer. Puis compare ce que chacun risque de perdre au-delà du duel. Une défaite peut changer le trajet d’une information aussi bien que celui d’un navire.|Quel combat voudrais-tu décortiquer étape par étape ? Quelle décision, aide extérieure ou particularité du terrain a changé l’issue ?
+31|Qui décide, qui agit ?|Un ordre donné à Marie Joie peut être appliqué très loin par une personne qui n’en connaît qu’une partie. Remonte de l’action visible à son exécutant, puis à son commanditaire. Regarde ensuite ce que l’Armée révolutionnaire tente de changer dans cette chaîne.|Quelle opération des révolutionnaires veux-tu approfondir ? Selon toi, quel était le véritable objectif et qui en a bénéficié ?
+32|Comment lire la une ?|À Alabasta, compare le rôle des pirates dans la défaite de Crocodile à la reconnaissance accordée à la Marine. Imagine ce qu’un lecteur vivant sur une île lointaine déduirait de cette version. Les unes de cette rubrique sont des reconstitutions éditoriales et se lisent avec le récit des faits.|Quelle nouvelle a le plus déformé la réalité ? Comment raconterais-tu la même scène du point de vue d’un habitant ?
+33|L’indice était-il déjà lisible ?|Reviens à la première scène sans utiliser les révélations ultérieures. Écris deux explications possibles, puis ajoute la seconde scène. Si elle en élimine une, tu tiens une piste utile. Cette méthode laisse ouverte la question du moment où Oda a conçu le rapprochement.|Quel détail as-tu remarqué seulement en relisant le manga ? Quelles scènes faut-il montrer pour que le lecteur comprenne ?
+34|Que mesure une prime ?|Robin intéresse le pouvoir parce qu’elle peut lire des inscriptions interdites. Une personne peut donc devenir une cible pour ce qu’elle sait. Pour interpréter une nouvelle affiche, commence par chercher ce que les autorités viennent d’apprendre et ce qu’elles veulent faire croire au public.|Quelle prime te semble la plus politique ? Quel événement explique son montant ou le choix de la photographie ?
+35|Retrouver une idée|Conserve la scène de départ, ton interprétation et une question en suspens dans la même note. Reviens ensuite à la fiche quand une nouvelle révélation paraît. Tes réponses au questionnaire ont leur propre téléchargement, distinct de la sauvegarde du carnet.|Que voudrais-tu retrouver en reprenant une enquête après plusieurs semaines ? Comment classes-tu tes recherches ?
+36|Comment partager une théorie ?|Une bonne contribution commence par une scène que les autres lecteurs peuvent retrouver. Indique ensuite ce que tu en déduis et ce qui te ferait changer d’avis. Une publication sur GitHub est publique dès son envoi. La modération détermine quelles contributions apparaissent aussi dans l’Atlas.|Quels critères proposerais-tu pour publier une théorie sur le site ? Comment présenter les désaccords entre lecteurs ?
+37|Qu’est-ce qu’un chapitre change ?|Distingue une information entièrement nouvelle de la confirmation d’une piste plus ancienne. Liste les dossiers touchés, puis précise la phrase qui devrait évoluer dans chacun. Une révélation sur une personne peut modifier en même temps sa biographie, une date et le statut d’une théorie.|Quel chapitre faut-il examiner en priorité ? Quelles pages faudrait-il modifier ensemble et pour quelle raison ?
+38|Lire à ton rythme|Le mode protégé limite la consultation à une sélection de scènes. Renseigne ton dernier numéro lu ou vu pour éviter les informations ultérieures. Tu peux revenir à l’accès complet quand tu le souhaites.|Où en es-tu dans le manga ou l’anime ? Quels types de révélations veux-tu éviter, y compris dans les images ?
+39|Choisir un outil|Pour comparer deux dessins, ouvre l’atelier des symboles. Pour expliquer le chemin qui mène d’un dessin à une théorie, utilise le tableau d’enquête. Garde une trace des objections dans ton carnet afin de pouvoir les reprendre quand un chapitre paraît.|Quel outil te sert le plus ? Quelle action demande encore trop de clics ?`.split('\n').map(l=>l.split('|'))
+const order=[23,20,17,9,25,...Array.from({length:40},(_,i)=>i).filter(i=>![23,20,17,9,25].includes(i))]
+const owner=i=>paths.findIndex(p=>p[4].some(v=>v.slice(1).includes(i)))
+const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const btn=(i,t,a=0)=>`<button onclick="route(${i},${a})">${t}</button>`
+const cards=()=>`<div class="starts10 home12">${paths.slice(0,3).map(([name,img,d],j)=>btn(40,picture(img,'')+'<div><strong>'+name+' <span>→</span></strong><p>'+d+'</p></div>',j)).join('')}</div>`
+const handy=()=>`<div class=hand12>${btn(38,'Éviter les spoilers')}${btn(35,'Mon carnet')}${btn(41,'Donner mon avis',40)}<button onclick="sources()">Sources et méthode</button></div>`
+function menu(){
+ if(studio.locked())return route(38)
+ show('Sommaire',`<div class=menu12>${btn(23,'Accueil')}<button onclick="searchAll()">Rechercher dans l’Atlas</button>${paths.map(([name,,,,sets],j)=>`<details name="menu12"><summary>${name}</summary>${btn(40,'Présentation du parcours',j)}${sets.map(([title,...ids])=>'<h3>'+title+'</h3>'+ids.map(i=>btn(i,labels10[i])).join('')).join('')}</details>`).join('')}${handy()}</div>`)
+ modal.classList.add('side11')
+}
+function intro(i){
+ if(!texts[i]||i===23||studio.locked())return ''
+ let [,t,p]=texts[i]
+ return `<details class=why12><summary>${t}</summary><p>${p}</p>${btn(41,'Répondre aux questions sur ce sujet →',i)}</details>`
+}
+function hub(a){
+ let [name,img,d,p,sets]=paths[a]
+ document.title=name+' · Atlas de Grand Line'
+ pages.innerHTML=`<main class=hub12><h1>${name}</h1><p>${p}</p>${sets.map(([title,...ids],j)=>`<details ${j===0?'open':''}><summary>${title}</summary>${ids.map(i=>btn(i,`<strong>${labels10[i]} →</strong><small>${tips10[i]}</small>`)).join('')}</details>`).join('')}${handy()}</main>`
+}
+const load=i=>cache9('reponse12.'+i,'')
+function interview(a){
+ let i=a===40?order.find(j=>!load(j).trim())??23:a, at=order.indexOf(i),[,t,p,q]=texts[i]
+ pages.innerHTML=`<main class="hub12 ask12"><h1>Ton avis sur l’Atlas</h1><p>Choisis un sujet et réponds à ton rythme. Tes brouillons restent dans ce navigateur. Pour me les transmettre, télécharge tes réponses et joins le fichier à notre conversation.</p>
+ <label for=subject12>Sujet</label> <select id=subject12>${order.map(j=>`<option value=${j} ${i===j?'selected':''}>${labels10[j]}</option>`).join('')}</select> <span id=progress12></span>
+ <h2>${t}</h2><p>${p}</p><label for=answer12>${q}</label>
+ <textarea id=answer12 rows=9 placeholder="Développe ton idée ici. Tu peux ajouter les références de tes scènes préférées.">${escape(load(i))}</textarea><small role=status id=state12></small>
+ <div class=actions12>${btn(41,'← Précédent',order[(at+39)%40])}${btn(41,'Suivant →',order[(at+1)%40])}</div>
+ <div class=hand12><a href="data:text/plain," download="mes-reponses-atlas.txt" id=dl12>Télécharger mes réponses</a>${btn(i,'Voir la rubrique')}${btn(41,'Premier sujet sans réponse',40)}</div></main>`
+ $('subject12').onchange=e=>route(41,+e.target.value)
+ const refresh=()=>{
+ let done=order.filter(j=>load(j).trim())
+ $('progress12').textContent=done.length+' / 40 sujets abordés'
+ $('dl12').onclick=()=>{$('dl12').href='data:text/plain;charset=utf-8,'+encodeURIComponent(done.map(j=>labels10[j]+'\n'+texts[j][3]+'\n\n'+load(j)).join('\n\n———\n\n'))}
+ $('dl12').hidden=!done.length
+ }
+ $('answer12').oninput=e=>{let v=e.target.value;keep9('reponse12.'+i,v);$('state12').textContent=load(i)===v?'Brouillon enregistré sur cet appareil.':'Stockage indisponible. Copie ton texte avant de quitter.';refresh()}
+ refresh()
+}
+function setup(){
+ links.push('parcours','questions')
+ labels10.push('Parcours','Donner mon avis');nav.push('Parcours','Donner mon avis')
+ tips10.push('Choisis un parcours.','Réponds aux questions et télécharge tes textes.')
+ document.querySelector('nav').innerHTML=btn(23,'Accueil')+paths.map(([name],j)=>btn(40,name,j)).join('')
+ document.querySelector('.menu10').onclick=menu
+}
+return {paths,owner,cards,handy,menu,intro,hub,interview,setup}
+})()
+
 studio.init()
+compass12.setup()
 restore()
 
