@@ -451,6 +451,7 @@ function hub(a){
  pages.innerHTML=`<main class=hub12><h1>${name}</h1><p>${p}</p>${sets.map(([title,...ids],j)=>`<details ${j===0?'open':''}><summary>${title}</summary>${ids.map(i=>btn(i,`<strong>${labels10[i]} →</strong><small>${tips10[i]}</small>`)).join('')}</details>`).join('')}${handy()}</main>`
 }
 const load=i=>cache9('reponse12.'+i,'')
+let exportURL12
 function interview(a){
  let i=a===40?order.find(j=>!load(j).trim())??23:a, at=order.indexOf(i),[,t,p,q]=texts[i]
  pages.innerHTML=`<main class="hub12 ask12"><h1>Ton avis sur l’Atlas</h1><p>Choisis un sujet et réponds à ton rythme. Tes brouillons restent dans ce navigateur. Pour me les transmettre, télécharge tes réponses et joins le fichier à notre conversation.</p>
@@ -458,12 +459,24 @@ function interview(a){
  <h2>${t}</h2><p>${p}</p><label for=answer12>${q}</label>
  <textarea id=answer12 rows=9 placeholder="Développe ton idée ici. Tu peux ajouter les références de tes scènes préférées.">${escape(load(i))}</textarea><small role=status id=state12></small>
  <div class=actions12>${btn(41,'← Précédent',order[(at+39)%40])}${btn(41,'Suivant →',order[(at+1)%40])}</div>
- <div class=hand12><a href="data:text/plain," download="mes-reponses-atlas.txt" id=dl12>Télécharger mes réponses</a>${btn(i,'Voir la rubrique')}${btn(41,'Premier sujet sans réponse',40)}</div></main>`
+ <div class=hand12><a href="data:text/plain," download="mes-reponses-atlas.txt" id=dl12>Télécharger mes réponses</a><button id=copy12>Afficher et copier mes réponses</button>${btn(i,'Voir la rubrique')}${btn(41,'Premier sujet sans réponse',40)}</div></main>`
  $('subject12').onchange=e=>route(41,+e.target.value)
  const refresh=()=>{
  let done=order.filter(j=>load(j).trim())
  $('progress12').textContent=done.length+' / 40 sujets abordés'
- $('dl12').onclick=()=>{$('dl12').href='data:text/plain;charset=utf-8,'+encodeURIComponent(done.map(j=>labels10[j]+'\n'+texts[j][3]+'\n\n'+load(j)).join('\n\n———\n\n'))}
+ const complete=()=>done.map(j=>labels10[j]+'\n'+texts[j][3]+'\n\n'+load(j)).join('\n\n———\n\n')
+ const buildFile=()=>{
+ if(exportURL12)URL.revokeObjectURL(exportURL12)
+ exportURL12=URL.createObjectURL(new Blob([complete()],{type:'text/plain;charset=utf-8'}))
+ $('dl12').href=exportURL12
+ }
+ if(done.length)buildFile()
+ $('copy12').hidden=!done.length
+ $('copy12').onclick=()=>{
+ show('Mes réponses',`<p>Sélectionne ton texte et copie-le dans la conversation. Tu peux aussi utiliser le bouton ci-dessous.</p><textarea id=memoText readonly rows=12>${escape(complete())}</textarea><button class=pill id=copyAll12>Copier le texte</button><span id=copyState12 role=status></span>`)
+ $('memoText').select()
+ $('copyAll12').onclick=async()=>{try{await navigator.clipboard.writeText(complete());$('copyState12').textContent=' Texte copié.'}catch{$('memoText').select();$('copyState12').textContent=' Utilise la commande Copier de ton appareil.'}}
+ }
  $('dl12').hidden=!done.length
  }
  $('answer12').oninput=e=>{let v=e.target.value;keep9('reponse12.'+i,v);$('state12').textContent=load(i)===v?'Brouillon enregistré sur cet appareil.':'Stockage indisponible. Copie ton texte avant de quitter.';refresh()}
