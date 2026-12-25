@@ -13,7 +13,7 @@ function searchExtras(q){
  let out=[]
  const add=(name,call,tag,body='')=>{if(norm(name+' '+body).includes(q))out.push([norm(name).includes(q)?0:2,`<button class=result onclick="${call}"><b>${name}</b> · ${tag}</button>`])}
  if(/^\d+$/.test(q)&&q>0&&q<=1180)add('Épisode '+q,'episode('+Number(q)+')','Série')
- search8(add)
+ studio.moreSearch(add);search8(add)
  voyageSearch(add)
  shelves.forEach((list,k)=>list.forEach((v,j)=>add(v[0],callCard(k,j),nav[10+k],v.join(" "))))
  entries.forEach(([a,n,title,s,h])=>add(n+' · '+title,'episode('+n+')','Épisode',s+h))

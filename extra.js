@@ -68,5 +68,5 @@ function go(i){
  let rail=$('rail'),b=rail.children?.[i]
  if(b){rail.querySelector('.chosen')?.classList.remove('chosen');b.classList.add('chosen');rail.scrollLeft=b.offsetLeft-(rail.clientWidth-b.offsetWidth)/2}
 }
-function stepTo(i,replace=false){if(!track[i])return;history[replace?'replaceState':'pushState'](null,'','#frise/'+i);go(i)}
+function stepTo(i,replace=false){if(!track[i])return;history[replace?'replaceState':'pushState'](null,'','#frise/'+i);currentArg=i;go(i);studio.bookmarks()}
 onkeydown=e=>{if(!home.hidden&&!modal.open&&!$('light').open&&!['INPUT','SELECT'].includes(e.target.tagName)&&['ArrowLeft','ArrowRight'].includes(e.key))advance(e.key==='ArrowRight'?1:-1)}

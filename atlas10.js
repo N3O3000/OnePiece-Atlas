@@ -79,7 +79,7 @@ function mark8(i){
  $('hot8').value=i;center10(i)
  document.querySelectorAll('.panel8 button').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
  $('compare8').innerHTML=focus8(i)
- if(current===20){currentArg=i+1;jump10(20,i+1);history.replaceState(null,'','#fresque/'+(i+1));$('near8').innerHTML=related8(marks[i][5])+guess8(marks[i][5])}
+ if(current===20){currentArg=i+1;jump10(20,i+1);studio.after(20,i+1);history.replaceState(null,'','#fresque/'+(i+1));$('near8').innerHTML=related8(marks[i][5])+guess8(marks[i][5])}
  $('compare8').scrollIntoView({block:'nearest'})
 }
 
@@ -102,7 +102,7 @@ const labels10=['Voyage de Luffy','Histoire du monde','Siècle oublié','Personn
 const tips10=['Avance d’escale en escale avec les flèches. Retrouve les épisodes et les personnages sous la frise.','Choisis une époque ou suis un protagoniste. Les retours en arrière sont replacés à la date des faits.','Choisis un dossier pour séparer les révélations du manga des points à vérifier.','Cherche un nom ou un équipage. Ouvre un portrait pour consulter les affiliations et les liens de famille.','Filtre par type de pouvoir ou cherche le porteur du fruit.','Choisis une mer ou cherche un lieu pour retrouver son histoire.','Choisis une escale puis zoome pour suivre la route. Les positions sont schématiques.','Tape un numéro ou choisis un arc pour retrouver la scène et ses conséquences.','Choisis un peuple pour voir ses particularités et les personnages connus.','Compare les indices et retrouve les passages qui les relient.','Choisis une créature pour retrouver son habitat et ses apparitions.','Retrouve les armes antiques, les navires et les objets transmis.','Compare deux scènes pour comprendre ce que la seconde révèle sur la première.','Retrouve les précisions de l’auteur et vérifie leur origine dans les volumes.','Toutes les rubriques sont regroupées par usage. Une recherche accepte aussi un épisode ou un nom japonais romanisé.','Compare les transformations successives et leurs limites.','Compare les grades, les propriétaires et le parcours des lames.','Chaque piste expose les indices, les objections et ce qui permettrait de conclure.','Retrouve le sens des témoignages et les chapitres correspondants.','Localise les pierres et distingue les textes connus des inscriptions encore cachées.','Choisis un repère pour agrandir une zone, puis compare les motifs qui se répondent.','Les événements de chaque vie sont classés dans leur ordre historique.','Lis les extraits japonais, leur traduction et le détail des scènes.']
 nav.push('Accueil');links.push('accueil')
 const directory10=()=>`<div class=directory10>${groups10.map(([title,ids])=>`<div><h3>${title}</h3>${ids.map(i=>`<button onclick="route(${i})">${labels10[i]} <span>›</span></button>`).join('')}</div>`).join('')}</div>`
-function menu10(){show('Sommaire de l’atlas',`<div class=shortcuts>${entry('Accueil',into(23))}${entry('Chercher dans tout le site','searchAll()')}${entry('Explorer en images',into(14))}</div>${directory10()}`)}
+function menu10(){if(studio.locked())return route(38);show('Sommaire de l’atlas',`<div class=shortcuts>${entry('Accueil',into(23))}${entry('Chercher dans tout le site','searchAll()')}${entry('Explorer en images',into(14))}</div>${directory10()}`)}
 function jump10(i,a){
  let el=$('crumb10')
  el.hidden=i===23
@@ -120,11 +120,10 @@ function start10(){
  <h1>Atlas de Grand Line</h1><p>Suis la route de Luffy, remonte le temps et relie les indices du manga et de l’anime.</p>
  <form onsubmit="searchFor10($('mainSearch10').value);return false"><input id=mainSearch10 aria-label="Recherche dans tout l’atlas" placeholder="Personnage, île, épisode, mystère…"><button>Rechercher</button></form>
  <div class=popular10>${['Joy Boy','Nika','Shanks','Ponéglyphes'].map(x=>`<button onclick="searchFor10('${x}')">${x}</button>`).join('')}</div></div></section>
- <div class=inside10><div class=starthead10><h2>Par où commencer ?</h2><button onclick="menu10()">Toutes les rubriques ↗</button></div>
+ <div class=inside10>${studio.quick11()}<div class=starthead10><h2>Par où commencer ?</h2><button onclick="menu10()">Toutes les rubriques ↗</button></div>
  <div class=starts10>${[[0,'stills/194.webp','Le voyage de Luffy',track.length+' étapes','Suis les escales, les combats et les recrutements.'],[1,'stills/967.webp','L’histoire du monde',dates.length+' événements','Remonte aux origines et suis Roger, Rocks ou Teach.'],[20,'elbaf.webp','La fresque d’Elbaf','26 repères','Examine le dessin et la théorie du soleil volé.']].map(([i,img,t,k,d])=>`<button onclick="route(${i})">${picture(img,t)}<div><small>${k}</small><strong>${t} <span>→</span></strong><p>${d}</p></div></button>`).join('')}</div>
- <h2>Explorer l’atlas</h2>${directory10()}
+ <h2>À toi de mener l’enquête</h2><div class=starts10>${[[24,'elbaf.webp','Le tableau d’enquête','Déplace les indices et dessine tes propres liens.'],[27,'lore/moon-4.webp','Le dossier lunaire','Des automates d’Ener aux deux Minks.'],[32,'stills/485.webp','Le journal du monde','Compare les unes avec les faits.']].map(([i,p,t,d])=>`<button onclick="route(${i})">${picture(p,t)}<div><small>À explorer</small><strong>${t} →</strong><p>${d}</p></div></button>`).join('')}</div><h2>Explorer l’atlas</h2>${directory10()}
  <div class=shortcuts>${entry('Les D.échus',into(17,1))}${entry('Le soleil volé',into(17,21))}${entry('Les deux Minks',into(20,10))}${entry('Shanks et Teach',into(1,12))}${entry('Sources et méthode','sources()')}</div>
  </div></div>`
 }
-document.querySelector('nav').innerHTML=[[23,'Accueil'],[0,'Voyage'],[1,'Histoire'],[20,'Fresque'],[17,'Théories'],[3,'Personnages'],[14,'Explorer']].map(([i,t])=>`<button data-page="${i}" onclick="route(${i})">${t}</button>`).join('')
-restore()
+document.querySelector('nav').innerHTML=[[23,'Accueil'],[0,'Voyage'],[1,'Histoire'],[20,'Fresque'],[17,'Théories'],[3,'Personnages'],[39,'Enquêter']].map(([i,t])=>`<button data-page="${i}" onclick="route(${i})">${t}</button>`).join('')

@@ -20,3 +20,4 @@ const bundle=`(()=>{
 `
 writeFileSync('dist/atlas-main.js',bundle)
 writeFileSync('dist/index.html',doc.replace(/(<script src=[^>]+><\/script>)+/,'<script src=atlas-main.js></script>').replace('onclick="modal.close()"','onclick="this.parentNode.close()"'))
+for(const file of ['manifest.webmanifest','sw.js','icon192.png','icon512.png'])copyFileSync(file,'dist/'+file)

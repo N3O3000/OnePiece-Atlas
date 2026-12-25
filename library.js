@@ -41,6 +41,11 @@ nav.push('Explorer','Évolutions','Lames d’exception','Théories','Paroles et 
 links.push('explorer','evolutions','lames','theories','paroles','poneglyphes','fresque','vies','citations')
 document.querySelector('nav').innerHTML=[0,9,2,17,22,3,10,11,14].map(i=>`<button data-page="${i}" onclick="route(${i})">${({11:'Objets',9:'One Piece',14:'Explorer ☰'})[i]||nav[i]}</button>`).join('')
 function route(i,arg=0,update=true){
+ if(studio.locked()){i=38;arg=0}
+ if(!Number.isInteger(arg)||arg<0||arg>=studio.bounds()[i])arg=0
+ render11(i,arg,update);studio.after(i,arg)
+}
+function render11(i,arg,update){
  modal.close();current=i;currentArg=arg;pages.classList.toggle("front10",i===23);jump10(i,arg)
  home.hidden=i!==0;pages.hidden=i===0
  if(update&&location.hash!=='#'+links[i]+'/'+arg)history.pushState(null,'','#'+links[i]+'/'+arg)
@@ -48,6 +53,7 @@ function route(i,arg=0,update=true){
  window.scrollTo(0,0)
  if(!i){go(arg);return}
  if(i===23)return start10()
+ if(i>=24)return studio.page(i,arg)
  if(i>=17)return reader8(i,arg)
  if(i===14)return overview(arg)
  if(i===15)return evolves(arg)
@@ -63,7 +69,7 @@ function route(i,arg=0,update=true){
  else if(i===9)mysteryPage(arg)
  else {catalog(i);if(i===3&&arg)detail(3,arg-1)}
 }
-function restore(){let [p,q]=location.hash.slice(1).split('/'),i=links.includes(p)?links.indexOf(p):23,a=Number(q)||0;route(i,Number.isInteger(a)&&a>=0&&a<([track.length,13,12,cast.length+1,1,1,48,21,18,6,71,46,25,11,4,13,6,ideas.length+1,words.length+1,rocks.length+1,marks.length+1,cast.length+1,readings.length+1,1][i])?a:0,false)}
+function restore(){let [p,q]=location.hash.slice(1).split('/');route(links.includes(p)?links.indexOf(p):23,Number(q)||0,false)}
 window.onpopstate=restore
 function dossier(i){
  let [n,area,im,r,who,words,fact,link,unknown,see]=cases[i]
@@ -120,7 +126,7 @@ function detail(k,i){
  let b=bday.replace(/(January|February|March|April|May|June|July|August|September|October|November|December) (\d+)(?:st|nd|rd|th)?/g,(_,m,d)=>d+' '+month[new Date(m+' 1, 2000').getMonth()])
  show(n,`${bio8(i)}${personLeaves(i)}${ties(i)}<div class=facts>${im?picture(im,n):'<p>Portrait non disponible</p>'}<div>${field('Aussi connu sous le nom de',aliases[n])}${field('Rôle',job)}${field('Affiliation',org)}${field('Origine',origin)}${field('Repères',[b?'Anniversaire le '+b:'',age,size].filter(Boolean).join(' · '))}${field('Première apparition ou mention',[ch?'Ch. '+ch:'',ep?'Ép. '+ep:'',yr].filter(Boolean).join(' · '))}</div></div>${storyText?'<p>'+storyText+'</p>':''}${personal(i)}${fs.map(j=>`<h3>${powers[j][0]}</h3><p>${powers[j][3]}</p>${entry('Voir le fruit','detail(4,'+j+')')}`).join('')}${alt||fs.some(j=>powers[j][5])?'<figure>'+[alt,...fs.map(j=>powers[j][5])].filter(Boolean).map(p=>picture(p,n)).join('')+'</figure>':''}<p>${arc>=0?entry(arcs[arc][0],'story('+arc+')'):''}${match>=0?entry('Siècle oublié','route(2,'+match+')'):''}</p>${source(u)}`)
 }
-function searchAll(){
+function searchAll(){if(studio.locked())return route(38);
  show('Recherche dans l’atlas','<input id=needle aria-label="Recherche" placeholder="Nom, surnom, pouvoir, événement…"><div id=results></div>')
  let q=$('needle')
  q.oninput=()=>{
@@ -132,7 +138,7 @@ function searchAll(){
  }
  if(text)datasets.forEach((ds,k)=>ds.forEach((x,i)=>{
  let title=x[k===1?2:0]
- if(searchable(k,i).includes(text))all.push([norm(title)===text?0:norm(title).startsWith(text)?1:2,`<button class=result onclick="detail(${k},${i})"><b>${title}</b> · ${nav[k]}</button>`])}))
+ if(searchable(k,i).includes(text))all.push([norm(title)===text?0:norm(title).startsWith(text)?1:2,`<button class=result onclick="detail(${k},${i})">${k===3?picture(x[5],title,"searchPic11"):""}<b>${title}</b> · ${nav[k]}</button>`])}))
  $('results').innerHTML=all.length?'<p>'+all.length+' résultat'+(all.length>1?'s':'')+(all.length>100?' · 100 affichés, précise ta recherche':'')+'</p>'+all.sort((a,b)=>a[0]-b[0]).slice(0,100).map(x=>x[1]).join(''):text?'<p>Aucun résultat. Essaie un nom plus court ou un numéro d’épisode.</p>'+entry('Toutes les rubriques','menu10()'):'<p>Essaie un nom, une île, un fruit ou un numéro d’épisode.</p>'+directory10()
  };q.oninput();q.focus()
 }
