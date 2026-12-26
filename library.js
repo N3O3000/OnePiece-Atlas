@@ -48,7 +48,7 @@ function route(i,arg=0,update=true){
 function render11(i,arg,update){
  modal.close();current=i;currentArg=arg;pages.classList.toggle("front10",i===23);jump10(i,arg)
  home.hidden=i!==0;pages.hidden=i===0
- if(update&&location.hash!=='#'+links[i]+'/'+arg)history.pushState(null,'','#'+links[i]+'/'+arg)
+ if(update&&location.hash!=='#'+links[i]+'/'+arg)visit14('#'+links[i]+'/'+arg)
  document.querySelectorAll('nav button').forEach((b,j)=>b.classList.toggle('active',i===Number(b.dataset.page)))
  window.scrollTo(0,0)
  if(!i){go(arg);return}
@@ -70,7 +70,32 @@ function render11(i,arg,update){
  else {catalog(i);if(i===3&&arg)detail(3,arg-1)}
 }
 function restore(){let [p,q]=location.hash.slice(1).split('/');route(links.includes(p)?links.indexOf(p):23,Number(q)||0,false)}
-window.onpopstate=restore
+// Seules les transitions créées par l'Atlas ont un retour interne.
+function visit14(hash,replace=false){
+ const state=history.state||{}
+ if(hash===location.hash)return
+ if(replace){history.replaceState({...state,y:0},'',hash);return}
+ const open=[...document.querySelectorAll('#pages details[open]')].map(el=>Array.from(document.querySelectorAll('#pages details')).indexOf(el))
+ history.replaceState({...state,y:window.scrollY||0,open},'',location.href)
+ history.pushState({atlasBack:true,y:0},'',hash)
+}
+function back14(){
+ if(history.state?.atlasBack)return history.back()
+ if(currentArg&&current!==40)return route(current)
+ let owner=compass12.owner(current)
+ if(owner>=0)return route(40,owner)
+ route(23)
+}
+if('scrollRestoration' in history)history.scrollRestoration='manual'
+window.onpopstate=()=>{
+ restore()
+ const saved=history.state
+ if(!saved||studio.locked())return
+ const all=document.querySelectorAll('#pages details')
+ saved.open?.forEach(n=>{if(all[n])all[n].open=true})
+ window.requestAnimationFrame(()=>window.scrollTo(0,saved.y||0))
+}
+
 function dossier(i){
  let [n,area,im,r,who,words,fact,link,unknown,see]=cases[i]
  $('bodyPage').innerHTML=`${signpost8()}<div class=dossier><aside>${cases.map(([v],j)=>`<button class="pill ${i===j?'sel':''}" onclick="route(2,${j})">${pad(j)} &nbsp; ${v}</button>`).join('')}</aside><div class=sheet>${picture(artOf(im),n)}<div class=label>${area}</div><h2>${n}</h2>${ref(r)}<blockquote><div class=label>${who} • sens du passage</div>${words}</blockquote><h3>Ce que montre le manga</h3><p>${fact}</p><h3>Le rapprochement</h3><p>${link}</p><h3>Ce qui reste à prouver</h3><p>${unknown}</p><hr><h3>Pistes liées</h3>${see.split(',').map(j=>`<button onclick="route(2,${j})">${cases[j][0]} →</button>`).join('')}<button onclick="route(1,2)">Revenir au siècle →</button><h3>Autres indices</h3>${[0,1,2,3,4,5].map(j=>entry(topics[j],into(9,j))).join('')}${chipsEp(['277,1097,1148','1070,1071,1129','885,889,1119','1118,1119,1120','1148,1153','194,770,1097','1089,1149','567,569,968','1163,1164','400,967,968','91,703,1119','1166,1178'][i])}</div></div>`

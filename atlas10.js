@@ -79,7 +79,7 @@ function mark8(i){
  $('hot8').value=i;center10(i)
  document.querySelectorAll('.panel8 button').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
  $('compare8').innerHTML=focus8(i)
- if(current===20){currentArg=i+1;jump10(20,i+1);studio.after(20,i+1);history.replaceState(null,'','#fresque/'+(i+1));$('near8').innerHTML=related8(marks[i][5])+guess8(marks[i][5])}
+ if(current===20){currentArg=i+1;jump10(20,i+1);studio.after(20,i+1);history.replaceState(history.state,'','#fresque/'+(i+1));$('near8').innerHTML=related8(marks[i][5])+guess8(marks[i][5])}
  $('compare8').scrollIntoView({block:'nearest'})
 }
 
@@ -107,24 +107,45 @@ function jump10(i,a){
  let el=$('crumb10')
  el.hidden=i===23
  const group=groups10.find(([,ids])=>ids.includes(i))
- let sub=({1:themes10[a-7]||epochs[a-1],17:ideas[a-1]?.[1],20:marks[a-1]?.[2],21:cast[a-1]?.[0],22:readings[a-1]?.[1],19:relics[a-1]?.[0],18:words[a-1]?.[1]})[i]
+ let sub=({42:lectures13.entries[a-1]?.title,1:themes10[a-7]||epochs[a-1],17:ideas[a-1]?.[1],20:marks[a-1]?.[2],21:cast[a-1]?.[0],22:readings[a-1]?.[1],19:relics[a-1]?.[0],18:words[a-1]?.[1]})[i]
  document.title=(sub||labels10[i])+' · Atlas de Grand Line'
- if(i===23)return
+ if(i===23){document.title='One Piece · Atlas de Grand Line';return}
  const j=compass12.owner(i),section=i===40?compass12.paths[a][0]:labels10[i]
- el.innerHTML=`<div class=line10><button onclick="route(23)">Accueil</button>${j<0?'':'<span>›</span><button onclick="route(40,'+j+')">'+compass12.paths[j][0]+'</button>'}<span>›</span><button onclick="route(${i},${i===40?a:0})">${section}</button>${sub?'<span>›</span><b>'+sub+'</b>':''}</div>${compass12.intro(i)}`
+ el.innerHTML=`<button class=back14 onclick="back14()">← Retour</button><div class=line10><button onclick="route(23)">Accueil</button>${j<0?'':'<span>›</span><button onclick="route(40,'+j+')">'+compass12.paths[j][0]+'</button>'}<span>›</span><button onclick="route(${i},${i===40?a:0})">${section}</button>${sub?'<span>›</span><b>'+sub+'</b>':''}</div>${compass12.intro(i)}`
 }
 function searchFor10(s){searchAll();$('needle').value=s;$('needle').oninput()}
 function start10(){
- pages.innerHTML=`<div class=landing10>
- <section class=mast10><div><div class=kicker10>ONE PIECE &nbsp; ✦ &nbsp; L’ENCYCLOPÉDIE DES FANS</div>
- <h1>Atlas de Grand Line</h1><p>Suis la route de Luffy, remonte le temps et relie les indices du manga et de l’anime.</p>
- <form onsubmit="searchFor10($('mainSearch10').value);return false"><input id=mainSearch10 aria-label="Recherche dans tout l’atlas" placeholder="Personnage, île, épisode, mystère…"><button>Rechercher</button></form>
- <button class=protect12 onclick="route(38)">Limiter les spoilers selon ma progression →</button></div></section>
- <div class=inside10><div class=starthead10><h2>Par où commencer ?</h2></div>
- ${compass12.cards()}
- <details class=deep12><summary>Accès directs aux dossiers et aux collections</summary>
- <div class=starts10>${[[0,'stills/194.webp','Le voyage de Luffy',track.length+' étapes','Suis les escales, les combats et les recrutements.'],[1,'stills/967.webp','L’histoire du monde',dates.length+' événements','Remonte aux origines et suis Roger, Rocks ou Teach.'],[20,'elbaf.webp','La fresque d’Elbaf','26 repères','Examine le dessin et la théorie du soleil volé.']].map(([i,img,t,k,d])=>`<button onclick="route(${i})">${picture(img,t)}<div><small>${k}</small><strong>${t} <span>→</span></strong><p>${d}</p></div></button>`).join('')}</div>
- <h2>À toi de mener l’enquête</h2><div class=starts10>${[[24,'elbaf.webp','Le tableau d’enquête','Déplace les indices et dessine tes propres liens.'],[27,'lore/moon-4.webp','Le dossier lunaire','Des automates d’Ener aux deux Minks.'],[32,'stills/485.webp','Le journal du monde','Compare les unes avec les faits.']].map(([i,p,t,d])=>`<button onclick="route(${i})">${picture(p,t)}<div><small>À explorer</small><strong>${t} →</strong><p>${d}</p></div></button>`).join('')}</div><h2>Explorer l’atlas</h2>${directory10()}
- <div class=shortcuts>${entry('Les D.échus',into(17,1))}${entry('Le soleil volé',into(17,21))}${entry('Les deux Minks',into(20,10))}${entry('Shanks et Teach',into(1,12))}${entry('Sources et méthode','sources()')}</div>
- </details>${compass12.handy()}</div></div>`
+ const last=track.length-1
+ const feature=(i,a,img,tag,title,caption)=>`<button class=tile14 onclick="route(${i},${a})">${picture(img)}<span><small>${tag}</small><strong>${title} ↗</strong><span>${caption}</span></span></button>`
+ pages.innerHTML=`<div class="port14">
+ <section class="atlasHero14"><div>
+ <small>ONE PIECE &nbsp; / &nbsp; L’ENCYCLOPÉDIE DES FANS</small>
+ <h1>Atlas de Grand Line</h1>
+ <p>Suis la route de Luffy et des Chapeaux de paille, de leur première rencontre aux mystères d’Elbaf.</p>
+ <form role="search" onsubmit="searchFor10($('mainSearch10').value.trim());return false"><input type="search" id=mainSearch10 autocomplete="off" aria-label="Rechercher dans l’Atlas" placeholder="Personnage, île, chapitre…"><button type=submit>Rechercher</button></form>
+ <button class=guard14 onclick="route(38)">Régler les spoilers selon ma progression →</button>
+ </div></section>
+ <div class="deck14">
+ <section class="news14">
+ <div><small>DERNIÈRE ESCALE DE L’ATLAS &nbsp; / &nbsp; SPOILERS</small><h2>Cap sur Elbaf</h2>
+ <p>Robin retrouve Saul et les livres sauvés d’Ohara. Dans l’arbre Adam, une fresque raconte-t-elle la même histoire que le Harley ?</p>
+ <div class=buttons14><button onclick="route(0,${last})">Rejoindre l’équipage →</button><button onclick="route(20)">Voir la fresque</button></div></div>
+ <button class=map14 onclick="route(20)" aria-label="Explorer la fresque d’Elbaf">${picture('elbaf.webp','Fresque d’Elbaf')}</button>
+ </section>
+ <section><div class=section14><h2>Théories à la une</h2><button onclick="route(42)">Les ${lectures13.entries.length} fiches →</button></div>
+ <div class=tiles14>
+ ${feature(42,34,track[29].img,'Île des Hommes-Poissons','La promesse de Joy Boy','À quoi sert de gagner la surface si les discriminations y attendent toujours les hommes-poissons ?')}
+ ${feature(42,43,track[30].img,'Punk Hazard','Une armée de géants ?','Pourquoi le Gouvernement mondial et Big Mom s’intéressent-ils aux mêmes expériences ?')}
+ ${feature(42,31,track[26].img,'Les D.échus','Le choix de Teach','Deux pirates, une même initiale. Que deviennent les rêves de liberté quand on veut aussi régner ?')}
+ </div></section>
+ <section><div class=section14><h2>Explorer One Piece</h2><button onclick="menu10()">Tout le sommaire →</button></div>
+ <div class="tiles14">
+ ${feature(40,0,'stills/967.webp','01 / Voyage','Suivre l’histoire',track.length+' étapes, du départ de Luffy à Elbaf. Retrouve les arcs et les épisodes.')}
+ ${feature(40,1,'sea.webp','02 / Encyclopédie','Explorer le monde','Parcours la carte, les équipages et les fruits du démon.')}
+ ${feature(40,2,'stills/194.webp','03 / Mystères','Enquêter','Compare les Ponéglyphes, les récits et les théories de lecteurs.')}
+ </div></section>
+ <details class=deep12><summary>Accès directs aux dossiers et aux collections</summary>${directory10()}
+ <div class=shortcuts>${[[24,0,'Tableau d’enquête'],[27,0,'Dossier lunaire'],[32,0,'Journal du monde'],[17,1,'Les D.échus'],[17,21,'Le soleil volé'],[20,10,'Les deux Minks'],[1,12,'Shanks et Teach'],[40,3,'Mes outils']].map(([i,a,t])=>entry(t,into(i,a))).join('')}</div>
+ </details>${compass12.handy()}
+ </div></div>`
 }

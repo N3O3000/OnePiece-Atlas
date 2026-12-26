@@ -62,11 +62,11 @@ function go(i){
  $('scrub').hidden=mode>=0;let valid=e=>mode===-1||e.type===mode;$('backstep').disabled=!track.slice(0,i).some(valid);$('nextstep').disabled=!track.slice(i+1).some(valid)
  $('panorama').style.backgroundPosition=(i*100/(track.length-1))+'% center'
  $('eventCard').innerHTML=`<div><div class=stamp>${periods[x.era]} &nbsp; ✦ &nbsp; ${x.when}</div><h1>${x.title}</h1><p>${x.desc}</p>${x.port>=0?entry('Découvrir le lieu','detail(5,'+x.port+')'):entry('Voir le récit','episode('+x.eps[0]+')')} <button class=action onclick="$('eventInfo').scrollIntoView({behavior:'smooth'})">Épisodes et liens ↓</button></div>${evidence(x.img,x.title)}</div>`
- $('eventInfo').innerHTML=logPanel(x)
+ $('eventInfo').innerHTML=lectures13.stopLinks(i)+logPanel(x)
  document.querySelectorAll('#periods button').forEach((b,j)=>b.classList.toggle('sel',j===x.era))
  let bar=$('periods'),tab=bar.children?.[x.era];if(tab)bar.scrollLeft=tab.offsetLeft-bar.offsetLeft-30
  let rail=$('rail'),b=rail.children?.[i]
  if(b){rail.querySelector('.chosen')?.classList.remove('chosen');b.classList.add('chosen');rail.scrollLeft=b.offsetLeft-(rail.clientWidth-b.offsetWidth)/2}
 }
-function stepTo(i,replace=false){if(!track[i])return;history[replace?'replaceState':'pushState'](null,'','#frise/'+i);currentArg=i;go(i);studio.bookmarks()}
+function stepTo(i,replace=false){if(!track[i])return;visit14('#frise/'+i,replace);currentArg=i;go(i);studio.bookmarks()}
 onkeydown=e=>{if(!home.hidden&&!modal.open&&!$('light').open&&!['INPUT','SELECT'].includes(e.target.tagName)&&['ArrowLeft','ArrowRight'].includes(e.key))advance(e.key==='ArrowRight'?1:-1)}

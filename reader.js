@@ -15,11 +15,11 @@ function reader8(i,j){
  if(i===17)theory8(j)
  if(i===18)testimony8(j)
  if(i===19)stones8(j)
- if(i===20){$('readerBody').innerHTML=context10()+wall8(j?j-1:0)+prevWall10();center10(j?j-1:0)}
+ if(i===20){$('readerBody').innerHTML='<div class=journal13>'+lectures13.button(33,'Lecture personnelle · Deux époques de gauche à droite →')+'</div>'+context10()+wall8(j?j-1:0)+prevWall10();center10(j?j-1:0)}
  if(i===21)life8(j)
 }
 function mainEssay(){
- return `<div class=paper8><h2>Et si les vainqueurs avaient appelé « déchus » ceux qui refusaient de s’élever ?</h2>
+ return `<div class=journal13><h2>Trois ambitions, une même guerre</h2><p>${lectures13.entries[30].reading}</p>${lectures13.button(28,'Lire les six volets de cette théorie →')}</div><div class=paper8><h2>Et si les vainqueurs avaient appelé « déchus » ceux qui refusaient de s’élever ?</h2>
  <p>Dans cette théorie, le D. garde la mémoire d’un choix fait pendant la guerre. Certains alliés des futurs vainqueurs auraient décidé de soutenir les peuples promis à la défaite. Plutôt que de siéger au-dessus des autres, ils auraient préféré vivre à leur hauteur. Leurs descendants auraient reçu une mission, préserver la vérité jusqu’au jour où ils pourraient reprendre la lutte.</p>
  <p><b>D.échus</b> est un jeu de mots volontaire en français proposé par l’auteur de cette théorie de lecteur. La lettre peut se lire comme une marque d’infamie que les familles auraient retournée en promesse de liberté. Aucune traduction connue de l’initiale ne donne ce mot.</p>
  <h3>1 · Lili, la reine qui manque à l’appel</h3>
@@ -42,7 +42,7 @@ function theory8(j){
  let root=$('readerBody')
  if(!j){
  root.innerHTML=`<h1>Théories</h1><p class=lead>21 hypothèses à confronter au manga. Les pistes de lecture sont séparées des témoignages et des révélations. Spoilers jusqu’au chapitre 1201.</p>
- <button class=feature8 onclick="route(17,21)"><img src="elbaf.webp" alt="Fresque"><div><div class=label>Théorie de lecteur · 7 étapes</div><strong>Le soleil volé</strong><p>Des deux Minks à la machine aux étoiles, une hypothèse sur l’énergie qui a rendu la guerre possible.</p><b>Suivre le raisonnement →</b></div></button>
+ ${lectures13.banner()}<button class=feature8 onclick="route(17,21)"><img src="elbaf.webp" alt="Fresque"><div><div class=label>Théorie de lecteur · 7 étapes</div><strong>Le soleil volé</strong><p>Des deux Minks à la machine aux étoiles, une hypothèse sur l’énergie qui a rendu la guerre possible.</p><b>Suivre le raisonnement →</b></div></button>
  <button class=feature8 onclick="route(17,1)"><img src="elbaf.webp" alt="Fresque d’Elbaf"><div><div class=label>Théorie de lecteur · 26 repères interactifs</div><strong>Les D.échus</strong><p>Et si le D. était la marque de ceux qui avaient refusé de régner au-dessus des autres ?</p><b>Lire la théorie et explorer la fresque →</b></div></button>
  <div class=tools><input id=qIdea placeholder="Rechercher une théorie, un nom…" aria-label="Rechercher une théorie"><select id=tIdea aria-label="Sujet"><option value="">Tous les sujets</option><option value="Trésor">Le One Piece</option><option value="Rêve">Le rêve de Luffy</option><option value="D.">La volonté du D.</option><option>Fresque</option></select></div><div id=iResult></div>`
  function draw(){

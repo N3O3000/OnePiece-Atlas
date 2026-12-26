@@ -10,7 +10,7 @@ const read = file=>readFileSync(file,'utf8')
 const doc=read('index.html')
 const modules=[...doc.matchAll(/<script src=([^>]+)><\/script>/g)].map(a=>read(a[1]))
 const code=modules.join('\n;\n').replace(/restore\(\)\s*$/,'')
-const api=['searchFor10','menu10','changeShelf','saveLeaf','resizeLeaf','route','wallJump8','mark8','searchAll','sources','detail','show','go','story','episode','readStone','readNote','mapArc','big','stepTo','advance','filterTrack','crew','focusPlace','zoom','transformation','explore','world','$']
+const api=['back14','searchFor10','menu10','changeShelf','saveLeaf','resizeLeaf','route','wallJump8','mark8','searchAll','sources','detail','show','go','story','episode','readStone','readNote','mapArc','big','stepTo','advance','filterTrack','crew','focusPlace','zoom','transformation','explore','world','$']
 const bundle=`(()=>{
  const [home,pages,modal,content]=['home','pages','modal','content'].map(id=>document.getElementById(id))
  ${code}

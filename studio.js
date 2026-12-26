@@ -327,6 +327,7 @@ function guard(){
 function index11(){return cardsOf(sections.slice(0,-1).map(([s,t,d,p],i)=>card(24+i,0,t,p,'Atlas · '+(i+1),d)))}
 const quick11=()=>`<div class=quick11>${[24,25,26,6,30,32,35,38,39].map(i=>goTo(i)).join('')}</div>`
 function page(i,a){
+ if(i===42)return lectures13.page(a)
  if(i===40)return compass12.hub(a)
  if(i===41)return compass12.interview(a)
  pages.innerHTML=`<div class="reading lab11"><h1>${labels10[i]}</h1><p class=lead>${tips10[i]}</p><div id=lab11></div></div>`
@@ -343,10 +344,11 @@ function page(i,a){
  shelf(i)
 }
 function moreSearch(add){
+ lectures13.entries.forEach(e=>add(e.title,into(42,e.id),'Théorie de lecteur',e.fact+' '+e.reading))
  for(let [i,list] of [[25,mysteries],[27,moon],[28,science],[30,fights],[31,groups],[32,news],[33,echoes]])list.forEach((v,j)=>add(v[0],into(i,j+(i===31?0:1)),labels10[i],v.slice(2).join(' ')))
 }
 let bounds12
-function bounds(){return bounds12??=[track.length,13,12,cast.length+1,1,1,48,21,18,6,71,46,25,11,4,13,6,ideas.length+1,words.length+1,rocks.length+1,marks.length+1,cast.length+1,readings.length+1,1,1,mysteries.length+1,9,moon.length+1,science.length+1,cast.length+1,fights.length+1,new Set([...groups.map(v=>v[0]),...clubs.flatMap(v=>v.map(t=>t[0]))]).size,news.length+1,echoes.length+1,1,1,1,10000,1,1,4,41]}
+function bounds(){return bounds12??=[track.length,13,12,cast.length+1,1,1,48,21,18,6,71,46,25,11,4,13,6,ideas.length+1,words.length+1,rocks.length+1,marks.length+1,cast.length+1,readings.length+1,1,1,mysteries.length+1,9,moon.length+1,science.length+1,cast.length+1,fights.length+1,new Set([...groups.map(v=>v[0]),...clubs.flatMap(v=>v.map(t=>t[0]))]).size,news.length+1,echoes.length+1,1,1,1,10000,1,1,4,41,lectures13.entries.length+1]}
 register('light',()=>{save('light',!get('light',false));prefs();guard()})
 register('read',()=>{save('read',!get('read',false));prefs();guard()})
 register('off',()=>{limit=null;save('limit',null);route(23)})
@@ -387,7 +389,7 @@ const compass12=(()=>{
 const paths=[
 ['Suivre l’histoire','stills/967.webp','Choisis une escale, un événement du passé ou un épisode.','Deux dates peuvent appartenir à la même scène. La première indique quand les faits se produisent dans le monde de One Piece. La seconde indique quand le lecteur les découvre. Pour suivre Luffy, commence par son voyage. Pour reconstituer le passé de Roger, ouvre plutôt l’histoire du monde.',[['Récit et chronologie',0,1,7],['Comprendre une scène',12,33,30,32],['Retrouver une parole',18,22,13]]],
 ['Explorer le monde','sea.webp','Retrouve une île, un personnage, un pouvoir ou un objet.','Choisis un point de départ. Sur une île, demande-toi qui gouverne et qui y vivait avant. Pour un personnage, distingue sa famille, son équipage et les personnes dont il poursuit le rêve. Tu peux aussi partir d’un objet et suivre ses propriétaires successifs.',[['Lieux et habitants',6,5,8,10],['Personnages et alliances',3,21,29,31,34],['Pouvoirs et équipement',4,15,16,11,28]]],
-['Enquêter','elbaf.webp','Examine la fresque, les pierres et les théories sur le D.','Commence par une question précise, puis cherche une scène qui pourrait contredire ton idée. Par exemple, si la machine de la fresque alimente une arme, où le dessin montre-t-il le passage de l’énergie entre les deux ? Garde séparés le détail visible, le récit d’un témoin et ta propre interprétation.',[['Les grandes énigmes',20,2,17],['Textes et civilisations',19,27,9,25],['Comparer les indices',26,24]]],
+['Enquêter','elbaf.webp','Examine la fresque, les pierres et les théories sur le D.','Commence par une question précise, puis cherche une scène qui pourrait contredire ton idée. Par exemple, si la machine de la fresque alimente une arme, où le dessin montre-t-il le passage de l’énergie entre les deux ? Garde séparés le détail visible, le récit d’un témoin et ta propre interprétation.',[['Les grandes énigmes',42,20,2,17],['Textes et civilisations',19,27,9,25],['Comparer les indices',26,24]]],
 ['Mes outils','stills/194.webp','Retrouve tes écrits, tes réglages et les contributions.','Les notes et les réponses aux questions restent dans ton navigateur. Tu peux les relire et les télécharger. Pour présenter une idée publiquement, passe par la communauté.',[['Espace personnel',35,41,38],['Participer',36,37],['Tous les dossiers',14,39]]]]
 const texts=`0|Pourquoi s’arrêter ici ?|Chaque escale change ce que l’équipage est capable de faire. Au Baratie, Luffy cherche un cuisinier. Pour comprendre pourquoi Sanji hésite à partir, il faut aussi regarder ce qu’il doit à Zeff. Le même départ peut ainsi résoudre un problème à bord et ouvrir une vieille blessure à terre.|Quelle escale a changé le rôle d’un membre à bord ? Quel départ aurait pu ne jamais avoir lieu, et pourquoi ?
 1|Comment dater un souvenir ?|La rencontre entre Shanks et Teach dont témoigne la cicatrice appartient au passé. La scène où Shanks met Barbe Blanche en garde montre surtout ce que cette blessure signifie pour lui bien plus tard. Le témoignage donne un ordre entre les événements, sans fournir à lui seul un jour précis.|Quel événement mal daté veux-tu situer en priorité ? Quels faits certains placerais-tu juste avant et juste après ?
@@ -437,7 +439,7 @@ const cards=()=>`<div class="starts10 home12">${paths.slice(0,3).map(([name,img,
 const handy=()=>`<div class=hand12>${btn(38,'Éviter les spoilers')}${btn(35,'Mon carnet')}${btn(41,'Donner mon avis',40)}<button onclick="sources()">Sources et méthode</button></div>`
 function menu(){
  if(studio.locked())return route(38)
- show('Sommaire',`<div class=menu12>${btn(23,'Accueil')}<button onclick="searchAll()">Rechercher dans l’Atlas</button>${paths.map(([name,,,,sets],j)=>`<details name="menu12"><summary>${name}</summary>${btn(40,'Présentation du parcours',j)}${sets.map(([title,...ids])=>'<h3>'+title+'</h3>'+ids.map(i=>btn(i,labels10[i])).join('')).join('')}</details>`).join('')}${handy()}</div>`)
+ show('Sommaire',`<div class=menu12>${btn(23,'Accueil')}${btn(42,'Carnet de théories')}${btn(0,'Frise du voyage')}<button onclick="searchAll()">Rechercher dans l’Atlas</button>${paths.map(([name,,,,sets],j)=>`<details name="menu12"><summary>${name}</summary>${btn(40,'Présentation du parcours',j)}${sets.map(([title,...ids])=>'<h3>'+title+'</h3>'+ids.map(i=>btn(i,labels10[i])).join('')).join('')}</details>`).join('')}${handy()}</div>`)
  modal.classList.add('side11')
 }
 function intro(i){
@@ -483,10 +485,11 @@ function interview(a){
  refresh()
 }
 function setup(){
- links.push('parcours','questions')
+ links.push('parcours','questions','lectures')
  labels10.push('Parcours','Donner mon avis');nav.push('Parcours','Donner mon avis')
  tips10.push('Choisis un parcours.','Réponds aux questions et télécharge tes textes.')
- document.querySelector('nav').innerHTML=btn(23,'Accueil')+paths.map(([name],j)=>btn(40,name,j)).join('')
+ labels10.push('Carnet de théories');nav.push('Carnet de théories');tips10.push('48 fiches sur le voyage de Luffy et des D.échus.')
+ document.querySelector('nav').innerHTML=btn(23,'Accueil')+paths.map(([name],j)=>btn(40,['Voyage','Encyclopédie','Enquêtes','Mes outils'][j],j)).join('')
  document.querySelector('.menu10').onclick=menu
 }
 return {paths,owner,cards,handy,menu,intro,hub,interview,setup}
@@ -494,5 +497,5 @@ return {paths,owner,cards,handy,menu,intro,hub,interview,setup}
 
 studio.init()
 compass12.setup()
-restore()
 
+restore()
