@@ -31,7 +31,7 @@ const inContext=(k,i)=>{
  const text=selected.map(([x,j])=>`<h3>${x.title}</h3><p>${voyage[j][1]}</p>${button(0,j,'Revoir cette étape')}`).join('')
  return `<div class=prose15>${k===3?choice(portraits[person],'Un choix décisif'):''}${text?'<details><summary>Dans le voyage de Luffy · '+selected.length+' étapes</summary>'+text+'</details>':''}</div>`
 }
-function recap(i){return `<section class="prose15 trip15"><small>JOURNAL DE BORD · ÉTAPE ${i+1}</small><h2>${track[i].title}</h2><p>${voyage[i][0]}</p><p>${voyage[i][1]}</p>${gallery(track[i].eps.slice(0,3))}</section>`}
+function recap(i){return `<section class="prose15 trip15"><small>JOURNAL DE BORD · ÉTAPE ${i+1}</small><h2>${track[i].title}</h2><p>${voyage[i][0]}</p><p>${voyage[i][1]}</p>${i===0?button(37,1,'Lecture suivie · La promesse de Fuchsia'):''}${gallery(track[i].eps.slice(0,3))}</section>`}
 const explainLinks=(items)=>items.map(e=>`<div class="rel15 links15">${button(42,e.id,e.title)}<p>${e.fact}</p></div>`).join('')
 const range=ref=>[...ref.matchAll(/(\d+)(?:–(\d+))?/g)].map(([,a,b])=>[+a,+(b||a)])
 const chapterLinks=ref=>`<div class=links15>${range(ref).map(([a,b])=>button(37,a,'Manga · '+(a===b?'Ch. '+a:'À partir du ch. '+a))).join('')}</div>`
@@ -51,9 +51,53 @@ function lili(){
  <div class=links15>${button(22,46,'Le dernier message de Cobra')}${button(42,8,'Lili et ses deux amis')}${button(42,36,'Les passagers de Noah')}${button(42,48,'La longévité d’Imu')}${button(8,1,'Les familles de géants')}</div></section>`
 }
 const liliBtn=()=>button(37,1200,'Les deux messages de Lili · dossier illustré')
+function dawn17(){return `<article class="prose15">
+<small>Lecture suivie · East Blue · Chapitre 1 · Environ 6 min</small>
+<h2>Le jour où Luffy cesse de demander une place à bord</h2>
+<p>À Fuchsia, Luffy fait à peu près tout ce qu’il peut pour monter sur le bateau de Shanks. À la fin du chapitre, il regarde ce même bateau s’éloigner et reste à quai de son plein gré. Qu’a-t-il donc appris entre ces deux départs pour préférer attendre dix ans et prendre la mer dans une barque ?</p>
+<p><em>Les pages suivent le lecteur couleur de KPiece, couverture comprise. Les doubles pages occupent un seul numéro. Les révélations des arcs suivants sont regroupées à la fin.</em></p>
+<h3>Deux sourires et une cicatrice</h3><small>Pages 2 à 9</small>
+<p>Roger sourit sur l’échafaud. Il lui reste juste assez de temps pour donner à des inconnus une raison de prendre la mer. Quelques pages plus loin, un enfant perché sur la figure de proue d’un navire veut lui aussi qu’on le regarde. Il se plante une lame sous l’œil. Les pirates qui plaisantaient avec lui une seconde auparavant sont horrifiés.</p>
+<p>Au bar, un pansement sur la joue, Luffy assure que ça ne lui a fait aucun mal. Shanks se souvient très bien de ses cris. La cicatrice restera, mais elle n’aura pas convaincu le capitaine. Un détail de leur dispute mérite qu’on s’y arrête. Shanks lui reproche déjà de ne pas savoir nager. Luffy n’a encore rien mangé qui l’empêche de l’apprendre.</p>
+<p>Le reste de l’équipage rend la tâche du capitaine impossible. Les hommes lui vantent le plaisir de découvrir des horizons inconnus et surtout la liberté. Quand Shanks propose que l’un d’eux laisse sa place au petit, les volontaires se dérobent. Pour Luffy, cette vie a déjà un visage. C’est celui de ces hommes qui se disputent un morceau de viande, trinquent à sa santé et le laissent participer à la fête.</p>
+<h3>Le crédit de Makino</h3><small>Pages 10 à 12</small>
+<p>Benn Beckman, le second, essaie de lui expliquer ce qui change quand on commande. Shanks connaît les risques de la mer et doit répondre de ceux qu’il embarque. L’explication serait plus convaincante si le capitaine, à quelques pas, ne prenait un plaisir évident à provoquer son jeune admirateur.</p>
+<p>Makino choisit une autre manière de lui parler. Luffy propose de régler ses repas avec son premier trésor. Shanks flaire la mauvaise affaire. La patronne accepte le marché. Elle est donc l’une des premières personnes du village à traiter le départ de Luffy comme une perspective assez sérieuse pour engager quelque chose de son côté.</p>
+<p>Le temps presse. Les pirates ont fait du village leur base depuis plus d’un an et Shanks envisage encore deux ou trois allers-retours avant de mettre le cap au nord. Luffy trouve aussitôt ce qu’il va faire du délai qui lui reste. Il apprendra à nager.</p>
+<h3>Le fruit est déjà dans sa main</h3><small>Pages 13 à 21</small>
+<p>La porte du bar s’ouvre à la volée. Dans la petite case à droite, sous l’arrivée des brigands, Luffy a les joues pleines. Il tient un fruit entamé, couvert de spirales. Page 15, lorsque la bouteille éclate, on distingue encore le fruit dans sa main. Le lecteur a plusieurs pages d’avance sur Shanks, à condition d’avoir détourné les yeux d’Higuma.</p>
+<p>Le chef des brigands veut dix tonneaux d’alcool. Makino vient de servir ses dernières bouteilles. Shanks propose la sienne, encore fermée. Higuma la brise sur lui, exhibe un avis de recherche de huit millions de berrys et se vante d’avoir tué cinquante-six personnes. La prime est lisible sur le papier. Pour les morts, on n’a que sa parole.</p>
+<p>Shanks ramasse les débris et demande de quoi essuyer le sol. Higuma dégaine pour lui donner encore plus de ménage. Une fois la bande partie, les pirates éclatent de rire, leur capitaine avec eux. Luffy, lui, se sent humilié pour Shanks. Il veut partir. En le retenant par le poignet, le Roux découvre que le garçon peut continuer à marcher sans que sa main le suive.</p>
+<p>Lucky Roux vérifie le coffre et montre un dessin du fruit disparu. Luffy reconnaît son dessert. Le nom donné ici est celui du Gum Gum. Le pouvoir qui vient d’allonger son bras vient aussi de lui fermer la seule voie qu’il avait imaginée pour se faire accepter à bord.</p>
+<h3>Ce que le village voit de la bagarre</h3><small>Pages 22 à 29, puis 39</small>
+<p>Chez le poissonnier, Luffy étire ses lèvres avec ravissement. Il a déjà trouvé une solution au problème de la noyade. Il suffira de rester dans le bateau. Le maire s’inquiète davantage de la réputation du village. Makino, elle, se demande si l’absence des pirates lui pèse. Quand Luffy reparle de l’incident, elle lui suggère qu’il faut du courage pour réussir à en rire.</p>
+<p>Higuma revient. Le récit quitte le bar et retrouve Makino courant chercher le maire. Ce détour nous place dans la situation des villageois. On voit les coups, on entend que le petit a provoqué les adultes, on ignore encore les mots qui l’ont fait bondir. Higuma envisage de vendre cet enfant élastique à des forains. Le maire qui vient de lui faire la leçon se prosterne dans la poussière et offre de payer pour lui sauver la vie.</p>
+<p>Il faudra attendre la page 39 pour revenir à la conversation du bar. Luffy avait lui-même reproché à Shanks sa lâcheté. Entendre les brigands tenir ce discours et parler de tuer ses amis lui est insupportable. Il a pris leur défense avant même de comprendre leur conduite.</p>
+<h3>Trois façons de se servir d’un pistolet</h3><small>Pages 30 à 37</small>
+<p>En retrouvant Luffy à terre, Shanks lui rappelle sa prétention à frapper aussi fort qu’un pistolet. Un brigand en pose bientôt un vrai contre la tête du capitaine. Lucky Roux tire sur l’homme à bout portant. Le morceau de viande toujours à la main, il a franchi en une case la distance qui séparait la fête du bar d’un combat mortel.</p>
+<p>Beckman, lui, empoigne son fusil pour assommer les assaillants à coups de crosse. Luffy découvre ce dont étaient capables les hommes qu’il croyait trop faibles pour répondre à une insulte. Shanks pouvait laisser Higuma s’en prendre à sa dignité. Il intervient dès qu’un ami risque sa vie.</p>
+<p>Pourtant, les pirates perdent le contrôle de la situation. Un écran de fumée suffit à Higuma pour enlever Luffy. Shanks s’affole et c’est à son équipage de lui rappeler qu’ils peuvent se répartir les recherches. Le second si posé au comptoir vient encore de voir son capitaine perdre son calme à cause du même gamin.</p>
+<h3>Ce que Makino a raconté à Shanks</h3><small>Pages 38 à 44</small>
+<p>Higuma se croit à l’abri en mer et jette son otage par-dessus bord. Le monstre côtier engloutit le brigand avec sa barque, puis ouvre la gueule sur Luffy. Quand on retrouve l’enfant dans les bras de Shanks, le cadrage laisse voir le visage du pirate et la bête qui lui fait face. Un regard et un ordre la font fuir.</p>
+<p>Shanks remercie alors Luffy. Makino lui a raconté pourquoi le garçon s’était battu. C’est elle qui a porté l’histoire d’un ami à l’autre quand ils ne pouvaient plus se parler. Et c’est précisément quand Shanks sourit pour calmer l’enfant que le dessin prend assez de recul pour révéler le bras gauche manquant.</p>
+<p>Au début, Luffy s’infligeait une blessure et prétendait n’avoir rien senti pour qu’on le prenne au sérieux. À présent, Shanks minimise une blessure autrement plus grave pour que Luffy ne se sente pas responsable. La première fois, le garçon avait honte d’avoir crié. Ici, ses pleurs remplissent toute la mer.</p>
+<h3>Une promesse qui laisse le choix du voyage</h3><small>Pages 45 à 52</small>
+<p>Sur le quai, c’est Luffy qui annonce la nouvelle. Il ne demandera plus à embarquer. Il réunira ses propres compagnons, trouvera le trésor et deviendra roi des pirates. Shanks retire alors son chapeau. La condition pour le lui rendre est de devenir un grand pirate. Il laisse à Luffy le choix des hommes, du trajet et du moment où il se sentira digne de revenir.</p>
+<p>Dix ans passent. Le maire proteste encore, Makino regarde la barque s’éloigner. Le monstre côtier revient et Luffy peut enfin tenir sa plus ancienne fanfaronnade sur la puissance de son poing. La grande diagonale du bras tendu traverse la double page. Cette fois, son corps s’allonge parce qu’il a choisi où frapper.</p>
+<p>Une fois le monstre écarté, Luffy pense à recruter une dizaine de compagnons, puis à se procurer un pavillon. L’ordre est joli. Avant de choisir le signe auquel le monde reconnaîtra son équipage, il veut rencontrer les gens qui navigueront sous ses couleurs.</p>
+<details><summary>Après East Blue · Relire les indices sur Shanks, Nika et le chapeau</summary>
+<h4>Qui devait manger le fruit ?</h4>
+<p>Le récit de Who’s-Who permet de revenir sur la prise du fruit. La révélation sur Nika pose ensuite une autre question. Shanks connaissait-il son véritable nom ? À Fuchsia, la surprise des pirates porte sur ce que Luffy vient de faire. Elle ne nous dit rien de ce que leur capitaine savait avant d’entrer au bar. Dans la théorie du destin, Shanks aurait choisi de s’emparer du fruit tout en laissant ouverte l’identité de son porteur. Aucun dialogue du premier chapitre ne désigne Ace ou Luffy comme destinataire.</p>
+<div class=links15>${button(37,1017,'Le transport du fruit')}${button(37,1044,'Le nom de Nika')}</div>
+<h4>Le bras et la marque</h4>
+<p>Une distinction change toute la théorie du pacte. Shanks aurait pu tirer avantage de la disparition d’une marque sans avoir organisé l’accident. Sa panique à la disparition de Luffy s’accorde avec un sauvetage improvisé. Pour conclure que l’amputation a rompu un pacte, il faudrait encore montrer que le lien dépend de la présence physique de la marque. La scène en mer ne montre aucun effet de ce genre.</p>
+<h4>Un chapeau peut-il garder du Haki ?</h4>
+<p>Le nœud confié à Emeth donne une raison précise de poser la question. Il associe un objet, une volonté conservée et un geste qui la libère. Pour le chapeau géant de Marie Geoise, il manque encore le geste et la manifestation du pouvoir. Il faut aussi garder distincts ce chapeau géant et celui que Shanks pose sur la tête de Luffy. Le seul engagement explicite sur le quai concerne le second.</p>
+<div class=links15>${button(37,906,'Le chapeau géant')}${button(37,1122,'Le nœud d’Emeth')}</div></details>
+</article>`}
 function chapter(n){
  const matches=lectures13.entries.filter(e=>range(e.ref).some(([a,b])=>a<=n&&n<=b))
- return manga16.panel(n)+manga(n)+(n===1200?lili():`<div class=links15>${liliBtn()}</div>`)+(matches.length?'<h3>Lectures du chapitre</h3>'+matches.map(e=>`<p>${e.fact}</p><div class=links15>${button(42,e.id,e.title)}</div>`).join(''):'')
+ return manga16.panel(n)+manga(n)+(Number(n)===1?dawn17():"")+(n===1200?lili():`<div class=links15>${liliBtn()}</div>`)+(matches.length?'<h3>Lectures du chapitre</h3>'+matches.map(e=>`<p>${e.fact}</p><div class=links15>${button(42,e.id,e.title)}</div>`).join(''):'')
 }
 // Les parcours sont rédigés dans l’ordre de lecture. Les numéros V, P, L et R commencent à zéro.
 const plans=[
