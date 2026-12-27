@@ -66,7 +66,7 @@ function overview(filter){
 }
 function transformations(n){
  let list=progressions.filter(x=>x[0]===n)
- if(!list.length)return ''
+ if(!list.length)return portraits16[n]?entry('Évolution de '+n,into(15,order.indexOf(n)+1)):''
  return `<h3>Évolution en images</h3>${cardsOf(list.map(x=>motif(x[1],'transformation('+progressions.indexOf(x)+')',asset(x[2]),'Ép. '+x[3])))}${entry('Voir tout le parcours',into(15,order.indexOf(n)+1))}`
 }
 function transformation(i){
@@ -74,10 +74,11 @@ function transformation(i){
  show(t,evidence(asset(p),t)+'<p>'+d+'</p>'+entry(n,'detail(3,'+personId(n)+')')+chipsEp(ep)+entry('Toutes les étapes',into(15,order.indexOf(n)+1)))
 }
 function evolves(j){
- let n=order[j-1]
- pages.innerHTML=`<div class=caps>Formes et techniques</div><h1>Évolutions</h1><div class=pick>${order.map((v,k)=>`<button class="${v===n?'selected':''}" onclick="route(15,${k+1})">${picture(face(v),v)}${v.split(' ').at(-1)}</button>`).join('')}</div>`+
- (j?`<h2 class=heading>${n}</h2>${entry('Fiche personnelle','detail(3,'+personId(n)+')')} ${entry('Tous les parcours',into(15))}<div class=steps>${progressions.filter(v=>v[0]===n).map(([v,t,p,ep,d])=>`<div>${evidence(asset(p),t)}<div><div class=label>Épisode ${ep}</div><h2>${t}</h2><p>${d}</p>${chipsEp(ep)} ${entry('Sur la frise',into(0,nearest(+ep)))}</div></div>`).join('')}</div>`:
- '<p class=lead>Choisis un personnage pour suivre ses transformations, ses apprentissages et les limites qu’il doit dépasser.</p>'+cardsOf(order.map((name,i)=>{let l=progressions.filter(x=>x[0]===name);return motif(name,into(15,i+1),asset(l.at(-1)[2]),l.length+' étape'+(l.length>1?'s':''),l.at(-1)[1])})))
+ const n=order[j-1]
+ pages.innerHTML='<div class=caps>Formes, apprentissages et choix</div><h1>Évolutions</h1>'+entry('Organigrammes · Marine et équipages',into(31,3))+
+ (j?'<div class=shortcuts>'+entry('Tous les parcours',into(15))+entry('← Précédent',into(15,j===1?order.length:j-1))+entry('Suivant →',into(15,j===order.length?1:j+1))+'</div><h2 class=heading>'+n+'</h2>'+entry('Fiche personnelle','detail(3,'+personId(n)+')')+bio8(personId(n))+(j===1?entry('Dernière forme · Elbaf ↓',"document.getElementById('elbaf16').scrollIntoView()"):'')+
+ '<div class=steps>'+progressions.filter(v=>v[0]===n).map(([v,t,p,ep,d])=>`<div>${evidence(asset(p),t)}<div><div class=label>Épisode ${ep}</div><h2>${t}</h2><p>${d}</p>${chipsEp(ep)} ${entry('Sur la frise',into(0,nearest(+ep)))}</div></div>`).join('')+'</div><div id=elbaf16>'+formes16(n)+'</div>':'')+
+ '<h2 class=heading>'+order.length+' parcours</h2><div class=choix16>'+order.map((v,k)=>'<button onclick="route(15,'+(k+1)+')">'+picture(face(v),v)+'<span>'+v+'<small>'+(portraits16[v]?.[0]||(k<10?'Chapeau de paille':'Minks'))+'</small></span></button>').join('')+'</div>'
 }
 function blades(j){
  pages.innerHTML=`<div class=caps>Arsenal · Meitō</div><h1>Lames d’exception</h1><p class=lead>Les chiffres désignent le nombre de lames du rang dans l’univers du manga. La sélection rassemble les armes identifiées ci-dessous. Le prestige du propriétaire ne suffit pas à classer un sabre.</p>

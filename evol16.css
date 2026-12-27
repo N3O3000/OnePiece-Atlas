@@ -1,0 +1,16 @@
+.choix16,.tree16{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px}
+.choix16 button,.tree16>div{background:#12354d;color:#fff4da;border:1px solid #ffffff30;border-radius:12px;padding:12px}
+.choix16 button{display:flex;align-items:center;text-align:left;gap:14px;font:21px O}
+.choix16 button:hover,.tree16>div:first-child{border-color:#ffcf77}
+.choix16 small{display:block;color:#ffcf77;font:15px sans-serif}
+.choix16 img,.relatives img,.pick img{object-fit:cover!important;object-position:center top!important}
+.choix16 img{width:72px;height:80px;border-radius:12px}
+.tree16>div:first-child{grid-column:1/-1}
+.tree16>div{position:relative;text-align:center;margin-top:18px}
+.tree16>div:not(:first-child):before{content:'';position:absolute;top:-20px;left:50%;height:19px;border-left:2px solid #ffcf77}
+.tree16 .relatives{justify-content:center;flex-wrap:wrap}
+.tree16 strong{color:#ffcf77}
+.org16{margin:18px auto}
+#elbaf16{scroll-margin-top:100px}
+#elbaf16 .steps .zoomArt img{object-fit:contain}
+#elbaf16 .life8{max-width:760px;margin:2em auto}

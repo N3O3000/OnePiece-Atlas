@@ -97,7 +97,7 @@ const bio8=i=>entry('Parcours et témoignages →',into(21,i+1))
 function life8(j){
  let root=$('readerBody')
  if(!j){
- root.innerHTML=`<h1>Vies et témoignages</h1><p class=lead>Les parcours les plus documentés apparaissent en premier. Ouvre une fiche pour consulter ses liens familiaux, ses armes et les récits qui la concernent.</p><div class=tools><input id=bioQuery placeholder="Chercher parmi les 1 616 personnages…" aria-label="Chercher une vie"></div><div id=bioList></div>`
+ root.innerHTML=`<h1>Vies et témoignages</h1><p class=lead>Les parcours les plus documentés apparaissent en premier. Ouvre une fiche pour consulter ses liens familiaux, ses armes et les récits qui la concernent.</p><div class=tools><input id=bioQuery placeholder="Chercher parmi les ${cast.length.toLocaleString("fr-FR")} personnages…" aria-label="Chercher une vie"></div><div id=bioList></div>`
  function draw(){
  let q=norm($('bioQuery').value),l=q?cast.map((x,i)=>i).filter(i=>norm(cast[i][0]+' '+(aliases[cast[i][0]]||'')).includes(q)):ids8
  $('bioList').innerHTML=l.length?cardsOf(l.slice(0,90).map(i=>motif(cast[i][0],into(21,i+1),cast[i][5],chronicles[i]?'Chronologie commentée':words.some(v=>v[5].includes(i))?'Témoin ou protagoniste':'Repères',cast[i][6]))):'<p>Aucun personnage trouvé.</p>'
@@ -109,7 +109,7 @@ function life8(j){
  let eps=[...new Set([ep,...(bio?.[4]||'').split(','),...progressions.filter(x=>x[0]===n).map(x=>x[3]),...shelves.flatMap((list,k)=>list.filter(v=>who(k,v).includes(n)).flatMap(v=>episodesOf(k,v))),...stated.flatMap(k=>words[k][4].split(','))].map(Number).filter(x=>x>=1&&x<=1180))].sort((a,b)=>a-b)
  let debut=[ch?'Ch. '+ch:'',ep?'Ép. '+ep:'',year].filter(Boolean).join(' · ')
  root.innerHTML=`<h1>${n}</h1><div class=bio8>${img?picture(img,n):''}<div><div class=label>${[role,org,origin].filter(Boolean).join(' · ')}</div><p>${bio?.[1]||bios[n]||''}</p><p>${debut?'Première apparition ou mention · '+debut:''}</p>${entry('Ouvrir la fiche du personnage','detail(3,'+i+')')} ${source(url)}</div></div>
- ${atlas15.portrait(n)}${events.length?'<h2 class=heading>Sa vie dans l’ordre des événements</h2><div class=life8>'+events.map(([t,c,d])=>`<div><h3>${t}</h3><p>${d}</p>${cite8(c)}</div>`).join('')+'</div>':''}
+ ${peuples16.person(i)}${analyse16(i)}${corpus16.links(n,"Personnage")}${atlas15.portrait(n)}${events.length?'<h2 class=heading>Sa vie dans l’ordre des événements</h2><div class=life8>'+events.map(([t,c,d])=>`<div><h3>${t}</h3><p>${d}</p>${cite8(c)}</div>`).join('')+'</div>':''}
  ${bio?'<h3>Techniques et progression</h3><p>'+bio[2]+'</p><h3>Héritage</h3><p>'+bio[3]+'</p>':''}
  ${personLeaves(i)}
  ${picks8('Les étapes du voyage',match)}

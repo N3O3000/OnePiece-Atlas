@@ -13,7 +13,7 @@ const sections=[
 ['primes','Avis de recherche','Compare les primes et les changements de l’équipage.',1],
 ['carnet','Carnet et favoris','Enregistre des pages et garde une trace de tes propres recherches.',37],
 ['communaute','Communauté','Propose une théorie, apporte un indice ou signale une erreur.',381],
-['chapitres','Suivi des chapitres','Retrouve les dossiers par numéro et prépare les mises à jour.',967],
+['chapitres','Manga et lecture','Lis tes tomes, explore les extraits et retrouve un chapitre en français.',967],
 ['lecture','Lecture et spoilers','Choisis ta progression et adapte l’affichage.',4],
 ['atelier','Explorer les nouveautés','Choisis un sujet ou un outil de recherche.',321]]
 sections.forEach(([s,n,t])=>{links.push(s);labels10.push(n);nav.push(n);tips10.push(t)})
@@ -180,7 +180,7 @@ function factions(a){
  let names=[...new Set([...groups.map(v=>v[0]),...clubs.flatMap(v=>v.map(t=>t[0]))])]
  function draw(){let name=names[+$('grpPick').value],row=groups.find(g=>g[0]===name),members=[[],[]]
  clubs.forEach((list,j)=>list.forEach(([k,past])=>{if(k===name)members[+!!past].push(j)}))
- $('org11').innerHTML=`<h2>${name}</h2>${row?`<div class=box11>${row[2].split(' → ').map(x=>'<strong>'+x+'</strong>').join(' → ')}<p>${row[3]}</p>${source11(row[4])}${row[5].split(',').map(who11).join('')}${goTo(6,+row[1],'Lieu associé')}</div>`:''}${members.map((arr,k)=>arr.length?`<h3>${k?'Anciens liens':'Membres et associés'} · ${arr.length}</h3>${people8(arr)}`:'').join('')}`}
+ $('org11').innerHTML=`<h2>${name}</h2>${arbres16(name,names)}${row?`<div class=box11>${row[2].split(' → ').map(x=>'<strong>'+x+'</strong>').join(' → ')}<p>${row[3]}</p>${source11(row[4])}${row[5].split(',').map(who11).join('')}${goTo(6,+row[1],'Lieu associé')}</div>`:''}${members.map((arr,k)=>arr.length?`<h3>${k?'Anciens liens':'Membres et associés'} · ${arr.length}</h3>${people8(arr)}`:'').join('')}`}
  put(`<div class=tools>${select('grpPick',names,a)}${goTo(29)}</div><div class=shortcuts>${groups.map(([n],i)=>btn(n,'grp'+i)).join('')}</div><div id=org11></div>`)
  groups.forEach((v,i)=>register('grp'+i,()=>route(31,i)));$('grpPick').onchange=e=>route(31,+e.target.value);draw()
 }
@@ -349,7 +349,7 @@ function moreSearch(add){
  for(let [i,list] of [[25,mysteries],[27,moon],[28,science],[30,fights],[31,groups],[32,news],[33,echoes]])list.forEach((v,j)=>add(v[0],into(i,j+(i===31?0:1)),labels10[i],v.slice(2).join(' ')))
 }
 let bounds12
-function bounds(){return bounds12??=[track.length,13,12,cast.length+1,1,1,48,21,18,6,71,46,25,11,4,13,6,ideas.length+1,words.length+1,rocks.length+1,marks.length+1,cast.length+1,readings.length+1,1,1,mysteries.length+1,9,moon.length+1,science.length+1,cast.length+1,fights.length+1,new Set([...groups.map(v=>v[0]),...clubs.flatMap(v=>v.map(t=>t[0]))]).size,news.length+1,echoes.length+1,1,1,1,10000,1,1,4,41,lectures13.entries.length+1]}
+function bounds(){return bounds12??=[track.length,13,12,cast.length+1,1,1,48,21,18,6,71,46,25,11,4,order.length+1,6,ideas.length+1,words.length+1,rocks.length+1,marks.length+1,cast.length+1,readings.length+1,1,1,mysteries.length+1,9,moon.length+1,science.length+1,cast.length+1,fights.length+1,new Set([...groups.map(v=>v[0]),...clubs.flatMap(v=>v.map(t=>t[0]))]).size,news.length+1,echoes.length+1,1,1,1,10000,1,1,4,41,lectures13.entries.length+1]}
 register('light',()=>{save('light',!get('light',false));prefs();guard()})
 register('read',()=>{save('read',!get('read',false));prefs();guard()})
 register('off',()=>{limit=null;save('limit',null);route(23)})

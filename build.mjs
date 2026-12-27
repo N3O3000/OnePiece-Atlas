@@ -3,7 +3,7 @@ import {execFileSync} from "node:child_process"
 mkdirSync('dist',{recursive:true})
 for (const name of readdirSync('.')) {
   if (/^assets-.*[.]tar[.]gz$/.test(name)) execFileSync('tar',['-xzf',name,'-C','dist'])
-  if (name.endsWith('.css')) copyFileSync(name,'dist/'+name)
+  if (/16[.](webp|png|svg)$/.test(name)||name.endsWith('.css')) copyFileSync(name,'dist/'+name)
 }
 import {readFileSync,writeFileSync} from "node:fs"
 const read = file=>readFileSync(file,'utf8')
