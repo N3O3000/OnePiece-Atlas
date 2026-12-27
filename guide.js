@@ -13,11 +13,13 @@ function searchExtras(q){
  let out=[]
  const add=(name,call,tag,body='')=>{if(norm(name+' '+body).includes(q))out.push([norm(name).includes(q)?0:2,`<button class=result onclick="${call}"><b>${name}</b> · ${tag}</button>`])}
  if(/^\d+$/.test(q)&&q>0&&q<=1180)add('Épisode '+q,'episode('+Number(q)+')','Série')
+ if(/^\d+$/.test(q))add('Chapitre '+q,into(37,+q),'Manga')
+ add('La lettre de Lili à Elbaf',into(37,1200),'Manga','Lily Nefertari Imu Joy Boy')
  studio.moreSearch(add);search8(add)
  voyageSearch(add)
  shelves.forEach((list,k)=>list.forEach((v,j)=>add(v[0],callCard(k,j),nav[10+k],v.join(" "))))
  entries.forEach(([a,n,title,s,h])=>add(n+' · '+title,'episode('+n+')','Épisode',s+h))
- tribes.forEach(([n,r],i)=>add(n,'route(8,'+(i+1)+')','Peuples',r))
+ tribes.forEach(([n,r],i)=>add(n,'route(8,'+(i+1)+')','Peuples',r+' '+textes15.peuples[i].join(' ')))
  notes.forEach(([n,p,t,s,h],i)=>add(n,'readNote('+i+')','Mystères',t+s+h))
  relics.forEach(([n,c,p,e,r,s],i)=>add('Ponéglyphe • '+n,'readStone('+i+')',c,s))
  return out
@@ -31,7 +33,7 @@ function story(i){
  show(a[0],`<div class=label>Chapitres ${a[1]} · Épisodes ${chapters[i]} à ${(chapters[i+1]||1181)-1}</div><figure>${picture('v'+a[2]+'.jpg','Tome '+a[2])}${[1,2,3].map(n=>picture(i+'-'+n+'.webp',a[0])).join('')}</figure><h3>Les étapes du récit</h3><ol>${a.slice(5).map(x=>'<li>'+x+'</li>').join('')}</ol><h3>Ce que cet arc révèle</h3><p>${list.at(-1)[4]}</p>${connections(i)}<h3>${list.length} épisodes à explorer</h3>${tilesEp(list)}${entry('Guide complet de l’arc','route(7,'+(i+1)+')')}${entry('Carte','mapArc('+i+')')}${i<19?entry('Arc suivant →','story('+(i+1)+')'):''}`)
 }
 function episodePage(arg){
- $('bodyPage').innerHTML=`<div class=tools><select id=which aria-label="Arc"><option value=0>Tous les arcs</option>${arcs.map((a,i)=>`<option value=${i+1} ${i+1===arg?'selected':''}>${a[0]}</option>`).join('')}</select><input id=finder aria-label="Rechercher un épisode" placeholder="Numéro, événement ou indice…"><select id=mode aria-label="Type de notice"><option value=0>Épisodes commentés</option><option value=1>Toutes les diffusions</option></select></div><div id=total></div><div id=feed></div>`
+ $('bodyPage').innerHTML=`${atlas15.platforms(0)}<div class=tools><select id=which aria-label="Arc"><option value=0>Tous les arcs</option>${arcs.map((a,i)=>`<option value=${i+1} ${i+1===arg?'selected':''}>${a[0]}</option>`).join('')}</select><input id=finder aria-label="Rechercher un épisode" placeholder="Numéro, événement ou indice…"><select id=mode aria-label="Type de notice"><option value=0>Épisodes commentés</option><option value=1>Toutes les diffusions</option></select></div><div id=total></div><div id=feed></div>`
  $('which').onchange=()=>route(7,+$('which').value)
  let upto=42
  function draw(){
@@ -47,7 +49,7 @@ const air=n=>broadcasts[n-1][1].split('/').reverse().join('/')
 function episode(n){
  let k=arcOf(n),a=byNumber.get(n),b=broadcasts[n-1],prev=entries.findLast(v=>+v[1]<n),next=entries.find(v=>+v[1]>n)
  let related=notes.map((v,i)=>v[5].split(',').includes(String(n))?entry(v[0],'readNote('+i+')'):'').join('')+relics.map((v,i)=>+v[3]===n?entry('Pierre • '+v[0],'readStone('+i+')'):'').join('')
- show(a?a[2]:'Épisode '+n,`<div class=label>Épisode ${n} · ${arcs[k][0]} · Japon, ${air(n)}</div>${a?evidence(a[5],a[2])+`<h3>Dans cet épisode</h3><p>${a[3]}</p><h3>L’indice à retenir</h3><p>${a[4]}</p>`:fallbackEp(n)}<p><a href="https://one-piece.com${b[0]}" target=_blank rel=noopener>Voir la notice officielle en japonais ↗</a></p>${linksToRead(v=>v[6]===+n,"La scène en détail")}${linksToRead(v=>v[8].split(",").includes(String(n)),"Échos dans les autres scènes")}${inEpisode8(n)}${onward(n)}${echo(n)}${related||connections(k)}<hr>${prev?entry('← Ép. '+prev[1],'episode('+prev[1]+')'):''}${entry('Lire l’arc','story('+k+')')}${next?entry('Ép. '+next[1]+' →','episode('+next[1]+')'):''}`)
+ show(a?a[2]:'Épisode '+n,`<div class=label>Épisode ${n} · ${arcs[k][0]} · Japon, ${air(n)}</div>${atlas15.episodeInfo(n)}${a?evidence(a[5],a[2])+`<h3>Dans cet épisode</h3><p>${a[3]}</p><h3>L’indice à retenir</h3><p>${a[4]}</p>`:fallbackEp(n)}<p><a href="https://one-piece.com${b[0]}" target=_blank rel=noopener>Voir la notice officielle en japonais ↗</a></p>${linksToRead(v=>v[6]===+n,"La scène en détail")}${linksToRead(v=>v[8].split(",").includes(String(n)),"Échos dans les autres scènes")}${inEpisode8(n)}${onward(n)}${echo(n)}${related||connections(k)}<hr>${prev?entry('← Ép. '+prev[1],'episode('+prev[1]+')'):''}${entry('Lire l’arc','story('+k+')')}${next?entry('Ép. '+next[1]+' →','episode('+next[1]+')'):''}`)
 }
 function ties(i){return members.map((v,j)=>v.includes(i)?entry(j===17?'Dragons célestes':j===16?'La volonté du D.':tribes[j][0],j===17?'route(8,17)':j===16?'route(9,1)':'route(8,'+(j+1)+')'):'').join('')}
 const tribePic=j=>j===16?asset('world-noble1'):loreImg(tribes[j][2]+(j===2?'-1':'-0'))
@@ -56,7 +58,7 @@ function personGrid(j){
 }
 function tribePage(arg){
  let j=arg-1,t=tribes[j]
- $('bodyPage').innerHTML=`<div class=tools><select id=peopleSelect aria-label="Peuple"><option value=0>Explorer les peuples</option>${tribes.map(([n],i)=>`<option value=${i+1} ${i===j?'selected':''}>${n}</option>`).join('')}</select>${arg?entry('← Tous les peuples','route(8)'):''}</div>`+(arg?`<div class=sheet><div class=label>${t[1]}</div><h2>${t[0]}</h2>${evidence(tribePic(j),t[0])}<p>${t[4]}</p><p>${t[5]}</p>${chipsEp(t[3])}${j===16?forPort(28)+evidence(asset('world-noble2'),'Les Cinq Doyens')+evidence(asset('world-noble3'),'Les Chevaliers divins')+entry('La volonté du D.',into(9,1)):''}<p>${source('/wiki/'+t[2]+'/')}</p></div><h3>${members[j===16?17:j].length} personnages et lignées associés</h3>${personGrid(j)}`:cardsOf(tribes.map(([n,r],i)=>motif(n,'route(8,'+(i+1)+')',tribePic(i),members[i===16?17:i].length+' personnages',r))))
+ $('bodyPage').innerHTML=`<div class=tools><select id=peopleSelect aria-label="Peuple"><option value=0>Explorer les peuples</option>${tribes.map(([n],i)=>`<option value=${i+1} ${i===j?'selected':''}>${n}</option>`).join('')}</select>${arg?entry('← Tous les peuples','route(8)'):''}</div>`+(arg?`<div class=sheet><div class=label>${t[1]}</div><h2>${t[0]}</h2>${evidence(tribePic(j),t[0])}<p>${t[4]}</p><p>${t[5]}</p>${atlas15.topic('peuple',j)}${chipsEp(t[3])}${j===16?forPort(28)+evidence(asset('world-noble2'),'Les Cinq Doyens')+evidence(asset('world-noble3'),'Les Chevaliers divins')+entry('La volonté du D.',into(9,1)):''}<p>${source('/wiki/'+t[2]+'/')}</p></div><h3>${members[j===16?17:j].length} personnages et lignées associés</h3>${personGrid(j)}`:cardsOf(tribes.map(([n,r],i)=>motif(n,'route(8,'+(i+1)+')',tribePic(i),members[i===16?17:i].length+' personnages',r))))
  $('peopleSelect').onchange=()=>route(8,+$('peopleSelect').value)
 }
 function readStone(i){route(19,i+1)}

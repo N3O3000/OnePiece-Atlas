@@ -132,6 +132,7 @@ function start10(){
  <div class=buttons14><button onclick="route(0,${last})">Rejoindre l’équipage →</button><button onclick="route(20)">Voir la fresque</button></div></div>
  <button class=map14 onclick="route(20)" aria-label="Explorer la fresque d’Elbaf">${picture('elbaf.webp','Fresque d’Elbaf')}</button>
  </section>
+ <div class="links15 media15">${entry('Lire le manga et mes scans',into(37))}${entry('Regarder les épisodes',into(7))}${atlas15.liliBtn()}</div>
  <section><div class=section14><h2>Théories à la une</h2><button onclick="route(42)">Les ${lectures13.entries.length} fiches →</button></div>
  <div class=tiles14>
  ${feature(42,34,track[29].img,'Île des Hommes-Poissons','La promesse de Joy Boy','À quoi sert de gagner la surface si les discriminations y attendent toujours les hommes-poissons ?')}

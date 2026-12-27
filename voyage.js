@@ -143,7 +143,7 @@ function aroundNote(i){
  return (i>=volume?portraits(investigations[i-volume][7].split(',')):'')+track.map((x,j)=>withEp(x.eps,eps)?pts(x.title,j):'').join('')+connected((k,r)=>withEp(episodesOf(k,r),eps))
 }
 function voyageSearch(add){
- track.forEach((v,i)=>add(v.title,into(0,i),'Frise',v.desc))
+ track.forEach((v,i)=>add(v.title,into(0,i),'Frise',v.desc+' '+textes15.voyage[i].join(' ')))
  destinations.flatMap(x=>x[1]).forEach(([t,i,a,,s])=>add(t,into(i,a),'Explorer',s))
  progressions.forEach(([n,t,p,ep,d],i)=>add(t,'transformation('+i+')',n,d))
 }

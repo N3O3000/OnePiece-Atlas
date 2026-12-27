@@ -273,7 +273,7 @@ async function feed(el,n=0){
 function chapters11(n){
  let data=[...readings.map(([s,t,p,ja,fr,u,e,c],j)=>[c,22,j+1,t]),...words.map((v,j)=>[v[3],18,j+1,v[1]+' · '+v[2]]),...ideas.map((v,j)=>[v[7],17,j+1,v[1]]),...marks.map((v,j)=>[v[5],20,j+1,v[2]]),...fights.map((v,j)=>[v[7],30,j+1,v[0]]),...mysteries.map((v,j)=>[v[7],25,j+1,v[0]]),...science.map((v,j)=>[v[5],28,j+1,v[0]]),...moon.map((v,j)=>[v[6],27,j+1,v[0]]),...news.map((v,j)=>[v[5],32,j+1,v[0]])]
  let found=data.filter(v=>v[0].split(',').includes(String(n))),events=dates.filter(v=>v[4].split(/,| · /).some(r=>{let [a,b]=r.split('–').map(Number);return n>=a&&n<=(b||a)}))
- put(`<form class=tools id=ch11><input type=number min=1 max=9999 id=num11 placeholder="Numéro du chapitre" required value="${n||''}"><button class=pill>Rechercher</button>${[1,434,967,1085,1116,1138,1201].map(x=>goTo(37,x,'Ch. '+x)).join('')}</form>
+ put(`${atlas15.chapter(n)}<form class=tools id=ch11><input type=number min=1 max=9999 id=num11 placeholder="Numéro du chapitre" required value="${n||''}"><button class=pill>Rechercher</button>${[1,434,967,1085,1116,1138,1201].map(x=>goTo(37,x,'Ch. '+x)).join('')}</form>
  <div class=box11>${n?`<h2>Chapitre ${n}</h2>${events.map(v=>'<h3>'+v[2]+'</h3><p>'+v[3]+'</p>').join('')}${found.map(([c,i,j,t])=>goTo(i,j,labels10[i]+' · '+t)).join('')||(!events.length?'Aucune notice locale pour ce numéro.':'')}<div id=updates11></div>${btn('Proposer une mise à jour','chapter')} ${goTo(36)}`:`<h2>Index de lecture</h2><p>Explore les renvois de la version actuelle, jusqu’au chapitre 1201. Les nouvelles contributions sont relues avant affichage sur le site.</p>${[...new Set(data.flatMap(v=>v[0].split(',').map(Number)).filter(Boolean))].sort((a,b)=>b-a).map(x=>goTo(37,x,String(x))).join('')}`}</div>`)
  $('ch11').onsubmit=e=>{e.preventDefault();route(37,+$('num11').value)}
  if(n){register('chapter',()=>propose('Mise à jour',n));feed($('updates11'),n)}
@@ -344,7 +344,8 @@ function page(i,a){
  shelf(i)
 }
 function moreSearch(add){
- lectures13.entries.forEach(e=>add(e.title,into(42,e.id),'Théorie de lecteur',e.fact+' '+e.reading))
+ textes15.liens.forEach((v,j)=>add(threads[j][0],into(12,j+1),'Liens entre épisodes',v.join(' ')))
+ lectures13.entries.forEach(e=>add(e.title,into(42,e.id),'Théorie de lecteur',e.fact+' '+e.reading+' '+textes15.notes[e.id-1].join(' ')))
  for(let [i,list] of [[25,mysteries],[27,moon],[28,science],[30,fights],[31,groups],[32,news],[33,echoes]])list.forEach((v,j)=>add(v[0],into(i,j+(i===31?0:1)),labels10[i],v.slice(2).join(' ')))
 }
 let bounds12
@@ -439,7 +440,7 @@ const cards=()=>`<div class="starts10 home12">${paths.slice(0,3).map(([name,img,
 const handy=()=>`<div class=hand12>${btn(38,'Éviter les spoilers')}${btn(35,'Mon carnet')}${btn(41,'Donner mon avis',40)}<button onclick="sources()">Sources et méthode</button></div>`
 function menu(){
  if(studio.locked())return route(38)
- show('Sommaire',`<div class=menu12>${btn(23,'Accueil')}${btn(42,'Carnet de théories')}${btn(0,'Frise du voyage')}<button onclick="searchAll()">Rechercher dans l’Atlas</button>${paths.map(([name,,,,sets],j)=>`<details name="menu12"><summary>${name}</summary>${btn(40,'Présentation du parcours',j)}${sets.map(([title,...ids])=>'<h3>'+title+'</h3>'+ids.map(i=>btn(i,labels10[i])).join('')).join('')}</details>`).join('')}${handy()}</div>`)
+ show('Sommaire',`<div class=menu12>${btn(37,'Manga et scans')}${btn(37,'La lettre de Lili',1200)}${btn(7,'Épisodes en streaming')}${btn(23,'Accueil')}${btn(42,'Carnet de théories')}${btn(0,'Frise du voyage')}<button onclick="searchAll()">Rechercher dans l’Atlas</button>${paths.map(([name,,,,sets],j)=>`<details name="menu12"><summary>${name}</summary>${btn(40,'Présentation du parcours',j)}${sets.map(([title,...ids])=>'<h3>'+title+'</h3>'+ids.map(i=>btn(i,labels10[i])).join('')).join('')}</details>`).join('')}${handy()}</div>`)
  modal.classList.add('side11')
 }
 function intro(i){

@@ -19,7 +19,7 @@ function reader8(i,j){
  if(i===21)life8(j)
 }
 function mainEssay(){
- return `<div class=journal13><h2>Trois ambitions, une même guerre</h2><p>${lectures13.entries[30].reading}</p>${lectures13.button(28,'Lire les six volets de cette théorie →')}</div><div class=paper8><h2>Et si les vainqueurs avaient appelé « déchus » ceux qui refusaient de s’élever ?</h2>
+ return `<div class=journal13><h2>Trois ambitions, une même guerre</h2><div class=links15>${atlas15.liliBtn()}</div><p>${lectures13.entries[30].reading}</p>${lectures13.button(28,'Lire les six volets de cette théorie →')}</div><div class=paper8><h2>Et si les vainqueurs avaient appelé « déchus » ceux qui refusaient de s’élever ?</h2>
  <p>Dans cette théorie, le D. garde la mémoire d’un choix fait pendant la guerre. Certains alliés des futurs vainqueurs auraient décidé de soutenir les peuples promis à la défaite. Plutôt que de siéger au-dessus des autres, ils auraient préféré vivre à leur hauteur. Leurs descendants auraient reçu une mission, préserver la vérité jusqu’au jour où ils pourraient reprendre la lutte.</p>
  <p><b>D.échus</b> est un jeu de mots volontaire en français proposé par l’auteur de cette théorie de lecteur. La lettre peut se lire comme une marque d’infamie que les familles auraient retournée en promesse de liberté. Aucune traduction connue de l’initiale ne donne ce mot.</p>
  <h3>1 · Lili, la reine qui manque à l’appel</h3>
@@ -109,7 +109,7 @@ function life8(j){
  let eps=[...new Set([ep,...(bio?.[4]||'').split(','),...progressions.filter(x=>x[0]===n).map(x=>x[3]),...shelves.flatMap((list,k)=>list.filter(v=>who(k,v).includes(n)).flatMap(v=>episodesOf(k,v))),...stated.flatMap(k=>words[k][4].split(','))].map(Number).filter(x=>x>=1&&x<=1180))].sort((a,b)=>a-b)
  let debut=[ch?'Ch. '+ch:'',ep?'Ép. '+ep:'',year].filter(Boolean).join(' · ')
  root.innerHTML=`<h1>${n}</h1><div class=bio8>${img?picture(img,n):''}<div><div class=label>${[role,org,origin].filter(Boolean).join(' · ')}</div><p>${bio?.[1]||bios[n]||''}</p><p>${debut?'Première apparition ou mention · '+debut:''}</p>${entry('Ouvrir la fiche du personnage','detail(3,'+i+')')} ${source(url)}</div></div>
- ${events.length?'<h2 class=heading>Sa vie dans l’ordre des événements</h2><div class=life8>'+events.map(([t,c,d])=>`<div><h3>${t}</h3><p>${d}</p>${cite8(c)}</div>`).join('')+'</div>':''}
+ ${atlas15.portrait(n)}${events.length?'<h2 class=heading>Sa vie dans l’ordre des événements</h2><div class=life8>'+events.map(([t,c,d])=>`<div><h3>${t}</h3><p>${d}</p>${cite8(c)}</div>`).join('')+'</div>':''}
  ${bio?'<h3>Techniques et progression</h3><p>'+bio[2]+'</p><h3>Héritage</h3><p>'+bio[3]+'</p>':''}
  ${personLeaves(i)}
  ${picks8('Les étapes du voyage',match)}

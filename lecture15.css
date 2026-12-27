@@ -1,0 +1,35 @@
+#long15{background:#0e2b43;color:#fff4db;padding:0 4%;border-bottom:1px solid #e8bb6b4d}
+#long15 details,.more15,.stream15 details{width:auto;margin:0;padding:0;background:transparent;color:inherit;border:0}
+#long15 summary,.more15 summary,.stream15 summary,.prose15 summary{cursor:pointer;line-height:1.55;padding:12px 0;font:600 16px/1.5 Arial;color:inherit}
+#long15 summary span,.prose15>small,.essay15 section>small{font:700 12px/1.6 Arial;text-transform:uppercase;letter-spacing:.08em;color:#ffce78;margin-right:18px}
+#long15 summary strong{font:18px/1.4 Georgia}
+.prose15,.stream15{max-width:76ch;margin:22px auto;min-width:0;overflow-wrap:anywhere}
+.prose15 p,#pages .prose15 p,#content .prose15 p,.more15 p{font:clamp(17px,1.3vw,20px)/1.7 Georgia,serif;color:inherit;margin:14px 0;text-align:left;max-width:76ch}
+.prose15 h3,#pages .prose15 h3,.prose15 h4{font:400 clamp(24px,2.1vw,33px)/1.22 O,Arial;color:inherit;letter-spacing:.01em;margin:24px 0 10px}
+.prose15 h4{font-size:21px}
+#long15 .essay15{max-width:810px;padding:12px 0 38px}
+.essay15 section{border-top:1px solid #d5b37a55;padding:25px 0;display:flow-root}
+.essay15 section .gallery15{float:right;width:38%;margin:12px 0 16px 25px;display:block}
+.gallery15,#pages .gallery15,#content .gallery15{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:15px;max-width:1060px;margin:18px auto;text-align:left}
+.gallery15>div{min-width:0;background:#0d2b45;border-radius:10px;overflow:hidden;color:#f6e8cd;border:1px solid #c9ab7859}
+.gallery15 button.zoomArt,#pages .gallery15 button.zoomArt,#content .gallery15 button.zoomArt{display:block;width:100%;padding:0;position:relative;border:0;margin:0;min-height:0;aspect-ratio:16/9;height:auto;transform:none}
+.gallery15 .zoomArt img,#pages .gallery15 .zoomArt img,#content .gallery15 .zoomArt img{display:block;width:100%;height:100%;max-height:none;object-fit:contain;position:absolute;inset:0;margin:0}
+.gallery15>div>button:not(.zoomArt),#pages .gallery15>div>button:not(.zoomArt){color:#ffd27c;padding:12px 14px 5px;text-align:left;font:600 15px/1.4 Arial;border:0;display:block}
+.gallery15>div>small,#pages .gallery15>div>small{font:15px/1.45 Arial;display:block;padding:4px 14px 16px;color:#ebf1f8;letter-spacing:0;text-transform:none}
+.stream15,.more15{border:1px solid #bb95585e;border-radius:9px;padding:15px;margin:16px 0;background:#cfa9600d}
+.stream15 small{display:block;line-height:1.5}
+.links15{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;clear:both}
+.links15 a,.stream15 a,.links15 button,#pages .links15 button{color:inherit;border:1px solid #ba914d91;text-align:left;padding:9px 12px;font:600 15px/1.4 Arial;border-radius:6px;display:inline-block;width:auto;text-decoration:none}
+.stream15 b a,.links15 :is(button,a):hover,.stream15 a:hover,#pages .links15 button:hover{background:#ffd680;color:#10243a}
+.trip15{max-width:960px;margin:20px auto;color:#fff2dc}
+.stream15 input,.scans15 img,.scans15 iframe{display:block;width:100%;max-width:100%;margin:8px 0;height:auto}
+.scans15 iframe{height:74vh}
+#pages .scans15 img{width:100%;height:auto;max-height:none}
+#pages .day11 .prose15>small,.day11 #pages .prose15>small{color:#8f331c}
+@media(max-width:700px){#long15 summary strong{display:block;font-size:16px}.essay15 section .gallery15{width:100%;float:none;margin:12px 0}.gallery15,#pages .gallery15,#content .gallery15{grid-template-columns:1fr}.prose15 p{font-size:17px}}
+#pages .gallery15>div>button.signal15,.gallery15>div>button.signal15{font:13px Arial;color:#c7e1eb;padding:6px 12px 14px;text-decoration:underline}
+.links15.rel15{display:block}
+.rel15 p,#pages .rel15 p{font:16px/1.5 Georgia;margin:7px 0 16px}
+#long15 .essay15 section .gallery15{display:block;margin:10px 0 18px 22px}
+#pages .gallery15 button.zoomArt small,.gallery15 button.zoomArt small{font:13px Arial;letter-spacing:0;padding:5px;text-transform:none;color:white}
+@media(max-width:700px){#long15 .essay15 section .gallery15{margin:12px 0}}

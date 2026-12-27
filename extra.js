@@ -12,7 +12,7 @@ function newShelf(i,arg){
  let root=$('collection')
  if(v){
  let eps=episodesOf(k,v),text=k<2?`<div class=label>${v[1]} · ${v[3]}</div><p>${v[5]}</p><h3>${k?'Exploit et transmission':'Son rôle dans le récit'}</h3><p>${v[6]}</p>`:k===2?`<div class=label>${v[2]} · Idée clé reformulée</div><p class=thought>${v[3]}</p><h3>Ce qui relie ces scènes</h3><p>${v[4]}</p>`:`<div class=label>SBS du tome ${v[1]} · Chapitre ${v[2]} · p. ${v[3]}</div><h3>Réponse d’Eiichiro Oda reformulée</h3><p>${v[5]}</p><h3>Lecture de l’atlas</h3><p>${v[6]}</p><a href="https://one-piecewiki.com/wiki/sbs-volume-${v[1]}/" target=_blank rel=noopener>Consulter la transcription du SBS ↗</a>`
- root.innerHTML=`${entry('← '+nav[i],'route('+i+')')} ${arg<list.length?entry('Fiche suivante →',callCard(k,arg)):''}<div class=folio><div>${evidence(cover(k,v),v[0])}${portraits(who(k,v))}</div><div><h2>${v[0]}</h2>${text}</div></div>${eps.length?'<h2>Épisodes associés</h2>':''}<div class=chain>${eps.map(n=>{let e=byNumber.get(+n);return `<button onclick="episode(${n})"><b>Ép. ${n} ↗</b>${e?picture(e[5],e[2])+'<strong>'+e[2]+'</strong>'+e[3]:picture(imgEp(n), 'Épisode '+n)+'Voir l’épisode'}</button>`}).join('')}</div>`
+ root.innerHTML=`${entry('← '+nav[i],'route('+i+')')} ${arg<list.length?entry('Fiche suivante →',callCard(k,arg)):''}<div class=folio><div>${evidence(cover(k,v),v[0])}${portraits(who(k,v))}</div><div><h2>${v[0]}</h2>${text}</div></div>${k===2?atlas15.topic('liens',arg-1):atlas15.beside(eps)}${eps.length?'<h2>Épisodes associés</h2>':''}<div class=chain>${eps.map(n=>{let e=byNumber.get(+n);return `<button onclick="episode(${n})"><b>Ép. ${n} ↗</b>${e?picture(e[5],e[2])+'<strong>'+e[2]+'</strong>'+e[3]:picture(imgEp(n), 'Épisode '+n)+'Voir l’épisode'}</button>`}).join('')}</div>`
  root.innerHTML+=relatedCard(k,arg,v)
  return
  }
@@ -46,6 +46,8 @@ function personal(i){
 }
 function go(i){
  let x=track[i]||track[0]
+ if(!i)x.desc='Luffy quitte Fuchsia avec le chapeau de Shanks. Dans l’anime, son tonneau est repêché à bord d’un navire attaqué par Alvida. Sa rencontre avec Koby va décider du premier cap.'
+ if(i===23)x.desc=x.desc.replace('Rayleigh révèle ce que Roger a découvert.','Luffy interrompt Usopp avant que Rayleigh puisse lui révéler le secret de Roger.')
  if(!$('rail')?.children?.length||!home.innerHTML){
  home.innerHTML=`<div class=panorama id=panorama><div id=eventCard></div></div>
  <div class=log><div class=helm><strong>Frise chronologique</strong><small id=position></small><button aria-label="Précédent" id=backstep onclick="advance(-1)">←</button><button aria-label="Suivant" id=nextstep onclick="advance(1)">→</button></div>
@@ -61,8 +63,8 @@ function go(i){
  idx=i;$('scrub').value=i;$('position').innerHTML=mode<0?pad(i)+' / '+track.length:track.slice(0,i+1).filter(t=>t.type===mode).length+' / '+track.filter(t=>t.type===mode).length
  $('scrub').hidden=mode>=0;let valid=e=>mode===-1||e.type===mode;$('backstep').disabled=!track.slice(0,i).some(valid);$('nextstep').disabled=!track.slice(i+1).some(valid)
  $('panorama').style.backgroundPosition=(i*100/(track.length-1))+'% center'
- $('eventCard').innerHTML=`<div><div class=stamp>${periods[x.era]} &nbsp; ✦ &nbsp; ${x.when}</div><h1>${x.title}</h1><p>${x.desc}</p>${x.port>=0?entry('Découvrir le lieu','detail(5,'+x.port+')'):entry('Voir le récit','episode('+x.eps[0]+')')} <button class=action onclick="$('eventInfo').scrollIntoView({behavior:'smooth'})">Épisodes et liens ↓</button></div>${evidence(x.img,x.title)}</div>`
- $('eventInfo').innerHTML=lectures13.stopLinks(i)+logPanel(x)
+ $('eventCard').innerHTML=`<div><div class=stamp>${periods[x.era]} &nbsp; ✦ &nbsp; ${x.when}</div><h1>${x.title}</h1><p>${x.desc}</p>${x.port>=0?entry('Découvrir le lieu','detail(5,'+x.port+')'):entry('Voir le récit','episode('+x.eps[0]+')')} <button class=action onclick="$('eventInfo').scrollIntoView({behavior:'smooth'})">Récit détaillé et épisodes ↓</button></div>${evidence(x.img,x.title)}</div>`
+ $('eventInfo').innerHTML=atlas15.recap(i)+lectures13.stopLinks(i)+logPanel(x)
  document.querySelectorAll('#periods button').forEach((b,j)=>b.classList.toggle('sel',j===x.era))
  let bar=$('periods'),tab=bar.children?.[x.era];if(tab)bar.scrollLeft=tab.offsetLeft-bar.offsetLeft-30
  let rail=$('rail'),b=rail.children?.[i]
