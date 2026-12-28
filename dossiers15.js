@@ -29,9 +29,9 @@ const inContext=(k,i)=>{
  let stops=track.map((x,j)=>[x,j]).filter(([x])=>k===5?x.port===i:x.crew.includes(person))
  const selected=stops.slice(0,3)
  const text=selected.map(([x,j])=>`<h3>${x.title}</h3><p>${voyage[j][1]}</p>${button(0,j,'Revoir cette étape')}`).join('')
- return `<div class=prose15>${k===3?character18(person)+choice(portraits[person],'Un choix décisif'):k===5&&i===0?links18([1]):k===5&&i===1?links18([3,4,5,6,7]):k===5&&i===2?links18([8,9,10,11,12,13,14,15,16,17,18,19,20,21]):k===5&&i===3?links18(filter18((a,n)=>n>=23&&n<=41)):k===5&&i===4?links18(filter18((a,n)=>n>=42&&n<=68)):''}${text?'<details><summary>Dans le voyage de Luffy · '+selected.length+' étapes</summary>'+text+'</details>':''}</div>`
+ return `<div class=prose15>${k===3?character18(person)+choice(portraits[person],'Un choix décisif'):k===5&&i<6?stopLinks19(i<3?i:i+1):''}${text?'<details><summary>Dans le voyage de Luffy · '+selected.length+' étapes</summary>'+text+'</details>':''}</div>`
 }
-function recap(i){return `<section class="prose15 trip15"><small>JOURNAL DE BORD · ÉTAPE ${i+1}</small><h2>${track[i].title}</h2><p>${voyage[i][0]}</p><p>${voyage[i][1]}</p>${i===0?links18([1,2]):i===1?links18([3,4,5,6,7]):i===2?links18([8,9,10,11,12,13,14,15,16,17,18,19,20,21]):i===3?links18([22]):i===4?links18(filter18((a,n)=>n>=23&&n<=41)):i===5?links18(filter18((a,n)=>n>=42&&n<=68)):''}${gallery(track[i].eps.slice(0,3))}</section>`}
+function recap(i){return `<section class="prose15 trip15"><small>JOURNAL DE BORD · ÉTAPE ${i+1}</small><h2>${track[i].title}</h2><p>${voyage[i][0]}</p><p>${voyage[i][1]}</p>${stopLinks19(i)}${gallery(track[i].eps.slice(0,3))}</section>`}
 const explainLinks=(items)=>items.map(e=>`<div class="rel15 links15">${button(42,e.id,e.title)}<p>${e.fact}</p></div>`).join('')
 const range=ref=>[...ref.matchAll(/(\d+)(?:–(\d+))?/g)].map(([,a,b])=>[+a,+(b||a)])
 const chapterLinks=ref=>`<div class=links15>${range(ref).map(([a,b])=>button(37,a,'Manga · '+(a===b?'Ch. '+a:'À partir du ch. '+a))).join('')}</div>`
@@ -676,20 +676,101 @@ const romance18=[
   "Usopp a déjà trouvé le titre du récit qu’il fera de son expédition. C’est aussi celui qu’on a pu lire en ouvrant le chapitre. Pour une fois, le conteur de Sirop semble avoir pris la plume à la place de l’auteur. Il lui manque encore une petite chose pour écrire son odyssée. Il faudrait qu’il débarque.\n#Les liens de Zoro\nUsopp et Johnny ont un excellent motif pour attacher Zoro. Le blessé du Baratie porte déjà la main au sabre et personne à bord ne peut le convaincre de ménager sa plaie. Tant qu’ils restent tous les trois ensemble, les cordes le protègent de son propre entêtement. Dès que ses gardiens plongent, elles font de lui le seul homme qui ne puisse quitter le bateau.\nLes pirates qui le découvrent imaginent tout naturellement qu’il a été maltraité par ses ravisseurs. Depuis l’eau, les deux responsables se lancent dans un éloge funèbre prématuré. On retrouve Zoro à la dernière case, parfaitement capable de donner des instructions sur la manière dont on doit annoncer son arrivée.\n#Une rue à lire dans les deux sens\nÀ Gosa, les maisons ont encore leurs fenêtres, leurs enseignes et leurs toits. C’est en suivant la rue du regard qu’on comprend pourquoi elles penchent. Un sillon traverse la ville et repousse les bâtiments de part et d’autre. Johnny évoque la force des Hommes-Poissons. Chabo apportera une précision capitale dans la maison de Nojiko. Il a vu la créature gigantesque que les pirates ont amenée avec eux. Usopp peut enfin donner une échelle à ce qu’il a sous les yeux.\nDans cette rue, il découvre aussi que son avance à la course ne lui sert plus à grand-chose. Un enfant vient de l’attaquer en le prenant pour un Homme-Poisson à cause de son nez. Quand son véritable poursuivant les rejoint, Usopp se retourne, place les deux inconnus derrière lui et tend son lance-pierre. Voilà l’exploit qu’il pourrait raconter à Kaya. Il se termine par un coup sur la tête, administré par la femme qu’il entendait protéger.\n#La question de Nojiko\nPour Nojiko, accepter le combat exposerait tout le monde. Elle a déjà arrêté Chabo, comme Nami avant elle. Elle laisse le garçon épuiser ses arguments en faveur de la vengeance avant de lui demander si sa mère est encore en vie. Il suffit alors de lui faire imaginer l’attente de cette femme pour qu’il reparte en courant. À la sortie de la maison, entre les mandariniers, le garçon a enfin une destination à laquelle son père mort ne l’obligeait pas."
  ]
 ]
-function links18(ids){
+function links18(ids){return content19(ids,arguments[1],arguments[2])}
+const stops19=['Fuchsia','Shells Town','Orange Town','L’île de Gaimon','Village de Sirop','Baratie','Arlong Park']
+const stop19=n=>n<3?0:n<8?1:n<22?2:n===22?3:n<=41?4:n<=68?5:6
+const group19=n=>Math.max(1,stop19(n))
+const name19=k=>k===1?'Romance Dawn':stops19[k]
+const ids19=k=>filter18((a,i)=>group19(i)===k)
+const range19=ids=>'Ch. '+ids[0]+(ids.length>1?' – '+ids.at(-1):'')
+const norm19=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim()
+const options19=(ids,n)=>ids.map(i=>'<option value="'+i+'" '+(i===n?'selected':'')+'>'+i+' · '+romance18[i][0]+'</option>').join('')
+function picker19(n){
+ const active=n?group19(n):0
+ const arcs=[...new Set(filter18(()=>true).map(group19))]
+ return '<section class="prose15 pick19" aria-label="Choix du chapitre"><small>East Blue · '+(n?name19(active)+' · '+range19(ids19(active)):arcs.length+' arcs et escales')+'</small><div class="row19"><select aria-label="Arc ou escale" data-arc19><option value="0">Tout East Blue</option>'+arcs.map(k=>'<option value="'+k+'" '+(active===k?'selected':'')+'>'+name19(k)+' · '+range19(ids19(k))+'</option>').join('')+'</select><input type="search" aria-label="Chercher dans les chapitres" placeholder="N°, titre, personnage…"></div><form class="row19"><select aria-label="Chapitre" data-ch19>'+options19(active?ids19(active):filter18(()=>true),n)+'</select><button type="submit">Lire →</button></form><div class="row19"><span aria-live="polite">'+(n?'Chapitre '+n+' · '+stops19[stop19(n)]:filter18(()=>true).length+' chapitres')+'</span>'+(n>1?button(37,n-1,'Ch. '+(n-1)):'')+(romance18[n+1]&&n?button(37,n+1,'Ch. '+(n+1)):'')+'</div></section>'
+}
+function refresh19(e){
+ const box=e.target.closest('.pick19');if(!box)return
+ const arc=box.querySelector('[data-arc19]'),query=box.querySelector('input'),sel=box.querySelector('[data-ch19]')
+ if(e.target===arc)query.value=''
+ const q=norm19(query.value)
+ if(q)arc.value='0'
+ const ids=filter18(([t,p],i)=>(!+arc.value||group19(i)===+arc.value)&&(!q||(/^\d+$/.test(q)?i===+q:norm19(t+' '+p+' '+p.replace('Buggy','Baggy')+' '+stops19[stop19(i)]+' '+name19(group19(i))).includes(q))))
+ sel.innerHTML=options19(ids,0);sel.disabled=box.querySelector('form button').disabled=!ids.length
+ box.querySelector('span').textContent=ids.length?ids.length+' résultat'+(ids.length>1?'s':''):'Aucun chapitre trouvé'
+}
+document.addEventListener('change',e=>{if(e.target.matches('[data-arc19]'))refresh19(e)})
+document.addEventListener('input',e=>{if(e.target.matches('.pick19 input'))refresh19(e)})
+document.addEventListener('submit',e=>{if(e.target.matches('.pick19 form')){e.preventDefault();const n=+e.target.querySelector('select').value;if(romance18[n])route(37,n)}})
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.pick19 input')){e.preventDefault();e.target.closest('.pick19').querySelector('form').requestSubmit()}})
+const style19='<style>.pick19 .row19{display:flex;gap:.55rem;align-items:center;margin-top:.7rem;flex-wrap:wrap}.pick19 .row19 select,.pick19 .row19 input{flex:1 1 14rem;min-width:0;width:100%;max-width:100%;padding:.72rem;border:1px solid #ba9960;background:#fff9e9;color:#102c40;font:inherit;font-size:1rem;border-radius:6px}.pick19 form.row19 select{flex:1 1 65%}.pick19 .row19 span{margin-right:auto;font-size:.95rem}.pick19 .row19 button{margin:0;padding:.6rem .88rem;min-height:44px}.pick19 form button{background:#ffcf77;color:#102c40;font-weight:bold}.pick19 button:disabled{opacity:.55}.cross19{margin:1.2rem auto;max-width:48rem;text-align:left}.cross19 summary{cursor:pointer;line-height:1.45;padding:.75rem 0;font-weight:600}.cross19 details{border-top:1px solid #a68b575e}.cross19 p{font-size:1.09rem;line-height:1.65}.cross19 .zoomArt{width:100%;display:block}.cross19 .zoomArt img{width:100%;height:auto;max-height:21rem;object-fit:contain;background:#0a1c2c}.cross19 figcaption{font-size:1rem;line-height:1.5;padding:.75rem 0;border-bottom:1px solid #ad8c52}.cross19 figure{display:block;margin:0 0 1rem}</style>'
+const intro19='À Fuchsia, Luffy voudrait embarquer tout de suite. Shanks lui confie pourtant son chapeau au moment précis où ils vont se séparer. Le rendre obligera Luffy à reprendre la mer avec son propre équipage. Dix ans plus tard, c’est seul qu’il quitte le village.'
+function extract19(i,who){
+ if(i===1)return intro19
+ const paras=romance18[i][3].split('\n').filter(p=>p&&!p.startsWith('#'))
+ const word=norm19(who==='Buggy'?'Baggy':who).split(' ').at(-1)
+ return (word&&paras.find(p=>(' '+norm19(p)+' ').includes(' '+word+' ')))||paras[0]
+}
+function content19(ids,who='',first=true){
  if(!ids.length)return ''
- return '<div class="prose15"><strong>East Blue · Lecture suivie</strong><div class="links15">'+ids.map(i=>button(37,i,'Ch. '+i+' · '+romance18[i][0])).join('')+'</div></div>'
+ const groups=[...new Set(ids.map(group19))]
+ return style19+'<section class="cross19"><h3>Au fil du manga</h3>'+groups.map((k,j)=>{
+ const list=ids.filter(i=>group19(i)===k)
+ const body=list.map((i,l)=>'<details '+(!j&&!l&&first?'open':'')+'><summary>Ch. '+i+' · '+romance18[i][0]+'</summary><p>'+extract19(i,who)+'</p>'+button(37,i,'Lire l’analyse du chapitre '+i)+'</details>').join('')
+ return groups.length>1?'<details '+(!j&&first?'open':'')+'><summary>'+name19(k)+' · '+list.length+'</summary>'+body+'</details>':body
+ }).join('')+'</section>'
+}
+const stopLinks19=k=>links18(filter18((a,i)=>stop19(i)===k))
+const scenes19=[null,
+['0-2','Luffy à Shells Town. Pour y parvenir, il a eu besoin de Koby, qui sait naviguer et veut entrer dans la Marine.'],
+['art/shelltown','Shells Town vue du large. La base domine le bourg où Rika a pris le risque de nourrir Zoro.'],
+['stills/2','Retour à la cour de Morgan. Les liens qui retenaient Zoro ont obligé Luffy à aller chercher lui-même les sabres.'],
+['collection/straw-hat','Le chapeau confié par Shanks. À chaque retrouvaille envisagée, Luffy devra se demander s’il est déjà devenu le pirate promis.'],
+['art/orange-town','Les rues désertées d’Orange Town donnent la mesure des dégâts que le canon de Baggy peut encore faire.'],
+['stills/8','Richie dans les rues d’Orange Town. Face au lion de Mohji, Chouchou défend la boutique où il vivait avec Hocker.'],
+['stills/3','Souvenir de Shells Town. Depuis sa rencontre avec Luffy, Zoro engage aussi la réputation de son capitaine à chaque duel.'],
+['stills/4','Shanks à Fuchsia, des années après son apprentissage avec Baggy. Luffy et Baggy ont hérité de souvenirs opposés du même pirate.'],
+['art/syrup-village','Sirop au pied du manoir. La course matinale d’Usopp relie les habitants au monde bien plus isolé de Kaya.'],
+['stills/9','Le pavillon des petits pirates d’Usopp. Ce jeu d’enfants donne au village sa seule patrouille au moment où Kuro prépare son coup.'],
+['stills/9','Usopp en capitaine. Ses jeunes compagnons ont tellement pris goût aux fausses alertes qu’il faut encore les convaincre du danger.'],
+['art/syrup-village','Le village à protéger. Se tromper de côte oblige les défenseurs à retraverser l’île avant que les pirates ne gagnent les habitations.'],
+['collection/wado-ichimonji','Le Wado Ichimonji, sabre de Kuina. Privé de deux de ses lames par les frères siamois, Zoro doit défendre celle qui lui reste.'],
+['stills/9','Usopp au village. Ses inventions amusaient Kaya, mais elles lui coûtent sa confiance au seul moment où il aurait besoin d’être cru.'],
+['stills/14','Kaya face au danger. Kuro a besoin que la jeune fille lui lègue sa fortune pour que sa disparition paraisse naturelle.'],
+['stills/13','Plus tôt sur la pente, les frères siamois retenaient Zoro. Il faut maintenant que le sabreur et le tireur rejoignent les enfants.'],
+['collection/going-merry','Le Going Merry. En offrant le bateau, Kaya donne à Usopp le moyen de partir vivre les aventures qu’il lui racontait.'],
+['collection/going-merry','Le Merry porte désormais le signe de l’équipage. Dans le manga, la rencontre avec Gaimon précède le cadeau de Kaya au chapitre 41.'],
+['collection/wado-ichimonji','Le sabre blanc de Kuina reste entre les dents de Zoro. Son style à trois sabres garde ainsi la trace de leur promesse.'],
+['art/baratie','Le restaurant en pleine mer. Pour réparer la salle touchée par son intervention, Luffy va devoir travailler sur place.'],
+['art/baratie2','La façade du Baratie. Sanji sert Gin à l’écart de la salle où les autres cuisiniers lui ont refusé un repas.'],
+['stills/21','Le repas de Gin, à l’origine du retour de Krieg. Le cuisinier qui l’a nourri devient son dernier recours pour sauver son capitaine.'],
+['art/baratie','Le restaurant de Zeff. Sa valeur pour Krieg tient autant à ce que sait son patron de Grand Line qu’au navire lui-même.'],
+['stills/19','Retour au dojo de Kuina. Reculer devant Mihawk reviendrait pour Zoro à renoncer à la promesse qui l’a conduit jusqu’ici.'],
+['art/baratie2','Les terrasses du Baratie. Le pont permet aux cuisiniers de se battre dehors, mais le feu de Pearl menace leur lieu de travail.'],
+['stills/23','Zeff au Baratie. Le rêve d’un restaurant où personne ne mourrait de faim est né sur un rocher sans nourriture.'],
+['stills/21','Gin et Sanji après le premier repas. On comprend devant qui Gin doit maintenant lever son arme pour obéir à Krieg.'],
+['stills/23','Zeff observe la bataille. Il invite Sanji à suivre la manière dont Luffy encaisse les coups et trouve une ouverture.'],
+['art/baratie','Le Baratie, enjeu de l’abordage. Entre les débris, la moindre chute dans la mer pourrait coûter la vie à Luffy.'],
+['stills/26','Sanji enfant. En quittant le restaurant, il retrouve le rêve d’All Blue qui l’avait rapproché de Zeff.'],
+['0-5','Nami en larmes. Le sourire qu’elle affiche devant Arlong rend difficile à deviner le prix de son retour.'],
+['stills/31','Arlong. Avant de le rencontrer, Usopp découvre à Gosa ce que son équipage peut faire à une ville entière.']]
+function episode19(n){
+ const ids=filter18(a=>a[2].includes(+n)),s=scenes19[n]
+ if(!s)return links18(ids)
+ const file=s[0]+'.webp'
+ return style19+'<section class="cross19"><h3>Un détail à suivre · Ép. '+n+'</h3><figure>'+evidence(file,s[1])+'<figcaption>'+s[1]+'</figcaption></figure></section>'+links18(ids)
 }
 const filter18=fn=>romance18.map((a,i)=>a&&fn(a,i)?i:0).filter(Boolean)
-const character18=name=>links18(filter18(a=>a[1].split('|').includes(name)))
+const character18=name=>links18(filter18(a=>a[1].split('|').includes(name)),name)
 function read18(i){
  const row=romance18[i]
- if(!row)return i===0?links18(filter18(()=>true)):''
+ if(!row)return style19+picker19(0)
  const [title,names,episodes,body]=row
  const people=names.split('|').map(name=>cast.findIndex(c=>c[0]===name)).filter(j=>j>=0)
- const steps=romance18.slice(1).map((a,j)=>j+1===i?'<strong aria-current="page">Ch. '+i+'</strong>':button(37,j+1,'Ch. '+(j+1))).join('')
+
  const prose=i===1?dawn17(): '<section class="prose15"><small>East Blue · Chapitre '+i+' · Lecture suivie</small><h2>'+title+'</h2>'+body.split('\n').map(p=>p.startsWith('#')?'<h3>'+p.slice(1)+'</h3>':'<p>'+p+'</p>').join('')+'</section>'
- return '<section class="prose15"><small>'+(i<8?'Romance Dawn':i<22?'Orange Town':i===22?'L’île de Gaimon':i<=41?'Sirop':i<=68?'Baratie':'Arlong Park')+' · East Blue, chapitres 1 à '+(romance18.length-1)+'</small><div class="links15">'+steps+'</div></section>'+prose+'<section class="prose15"><h3>Les personnages du chapitre</h3>'+('<div class="relatives">'+people.map(j=>'<button onclick="route(21,'+(j+1)+')">'+picture(cast[j][5],cast[j][0])+cast[j][0]+'</button>').join('')+'</div>')+'<h3>Du côté de l’anime</h3><div class="links15">'+episodes.map(n=>'<button onclick="episode('+n+')">Épisode '+n+'</button>').join('')+'</div><div class="links15">'+(i>1?button(37,i-1,'Précédent · '+romance18[i-1][0]):'')+button(0,i<3?0:i<8?1:i<22?2:i===22?3:i<=41?4:i<=68?5:6,'Sur la frise')+(romance18[i+1]?button(37,i+1,'Suite · '+romance18[i+1][0]):button(37,0,'Tous les chapitres'))+'</div></section>'
+ return style19+picker19(i)+prose+'<section class="prose15"><h3>Les personnages du chapitre</h3>'+('<div class="relatives">'+people.map(j=>'<button onclick="route(21,'+(j+1)+')">'+picture(cast[j][5],cast[j][0])+cast[j][0]+'</button>').join('')+'</div>')+'<h3>Du côté de l’anime</h3><div class="links15">'+episodes.map(n=>'<button onclick="episode('+n+')">Épisode '+n+'</button>').join('')+'</div><div class="links15">'+(i>1?button(37,i-1,'Précédent · '+romance18[i-1][0]):'')+button(0,i<3?0:i<8?1:i<22?2:i===22?3:i<=41?4:i<=68?5:6,'Sur la frise')+(romance18[i+1]?button(37,i+1,'Suite · '+romance18[i+1][0]):button(37,0,'Tous les chapitres'))+'</div></section>'
 }
 function chapter(n){
  const matches=lectures13.entries.filter(e=>range(e.ref).some(([a,b])=>a<=n&&n<=b))
@@ -780,7 +861,7 @@ function mount(i,a){
  target.innerHTML=corpus16.search()+`<details><summary><span>Dossier de la rubrique · ${Math.ceil(d.words/200)} min · Spoilers</span><strong>${d.title}</strong></summary>${d.html}</details>`
 }
 const deep=(list,j,title)=>`<div class=prose15><h3>${title}</h3>${list[j].map(paragraphs).join('')}</div>`
-const topic=(k,j)=>k==='peuple'?deep(peuples,j,'Histoires et héritages')+gallery(tribes[j][3].split(',').slice(0,4)):deep(liens,j,'Du premier indice à ses conséquences')
+const topic=(k,j)=>k==='peuple'?deep(peuples,j,'Histoires et héritages')+(/Hommes-Poissons/i.test(tribes[j][0])?links18([69,70]):'')+gallery(tribes[j][3].split(',').slice(0,4)):deep(liens,j,'Du premier indice à ses conséquences')
 const beside=(eps,exclude=-1)=>{
  const series=[...new Set(eps.map(Number))]
  const matching=threads.map((t,j)=>[t,j]).filter(([t,j])=>j!==exclude&&t[1].split(',').some(n=>series.includes(+n))).slice(0,3)
@@ -789,7 +870,7 @@ const beside=(eps,exclude=-1)=>{
 function episodeInfo(n){
  const j=logOf(n)
  const picks=lectures13.entries.filter(e=>notes[e.id-1][0].split(' ').includes(String(n)))
- return platforms(n)+links18(filter18(a=>a[2].includes(+n)))+(j<0?'':`<details class=more15><summary>Contexte de l’arc · ${track[j].title}</summary>${recap(j)}</details>`)+beside([n])+picks.map(e=>`<details class=more15><summary>Théorie · ${e.title}</summary><p>${e.reading}</p>${button(42,e.id,'Lire le raisonnement')}</details>`).join('')
+ return platforms(n)+episode19(+n)+(j<0?'':`<details class=more15><summary>Contexte de l’arc · ${track[j].title}</summary>${recap(j)}</details>`)+beside([n])+picks.map(e=>`<details class=more15><summary>Théorie · ${e.title}</summary><p>${e.reading}</p>${button(42,e.id,'Lire le raisonnement')}</details>`).join('')
 }
 return {explainLinks,mount,recap,essay,topic,note,chapterLinks,liliBtn,platforms,chapter,beside,episodeInfo,gallery,inContext,fruit:i=>choice(fruits[i],'Le pouvoir en situation'),portrait:n=>character18(n)+choice(portraits[n],'Un choix décisif')}
 })()
