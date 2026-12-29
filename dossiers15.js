@@ -684,8 +684,8 @@ const name19=k=>k===1?'Romance Dawn':stops19[k]
 const ids19=k=>filter18((a,i)=>group19(i)===k)
 const range19=ids=>'Ch. '+ids[0]+(ids.length>1?' – '+ids.at(-1):'')
 const norm19=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim()
-const crew20=[["Luffy · Débuts","crew0.png"],["Zoro · Nouveau Monde","crew1.png"],["Nami · East Blue","crew2.png"],["Robin · Nouveau Monde","crew3.png"],["Chopper · Drum","crew4.png"],["Franky · BF-37","crew5.png"],["Brook · Soul King","crew6.png"],["Chopper · Nouveau Monde","crew7.png"],["Sanji · Costume noir","crew8.png"],["Usopp · Lance-pierre","crew9.png"],["Jinbe · Timonier","crew10.png"],["Sanji · Stealth Black","crew11.png"],["Luffy · Gear 2","crew12.png"],["Usopp · Tenue orange","crew13.png"],["Luffy · Gear 4","crew14.png"],["Luffy · Gear 5","crew15.png"],["Zoro · East Blue","crew16.png"],["Robin · Avant ellipse","crew17.png"],["Nami · Nouveau Monde","crew18.png"],["Franky · Water Seven","crew19.png"],["Brook · Vivant","crew20.png"],["Zoro · Wano","crew21.png"],["Usopp · Sogeking","crew22.png"]]
-const fig20=(id,small=false)=>'<span class="cut20"><img '+(small?'loading="lazy"':'')+' alt="'+crew20[id][0]+'" src="'+crew20[id][1]+'?v=23"></span>'
+const crew20=[["Luffy · Débuts","mugi24-0.png"],["Zoro · Nouveau Monde","mugi24-1.png"],["Nami · East Blue","mugi24-2.png"],["Robin · Nouveau Monde","mugi24-3.png"],["Chopper · Drum","mugi24-4.png"],["Franky · BF-37","mugi24-5.png"],["Brook · Soul King","mugi24-6.png"],["Chopper · Nouveau Monde","mugi24-7.png"],["Sanji · Costume noir","mugi24-8.png"],["Usopp · Lance-pierre","mugi24-9.png"],["Jinbe · Timonier","mugi24-10.png"],["Sanji · Stealth Black","mugi24-11.png"],["Luffy · Gear 2","mugi24-12.png"],["Usopp · Tenue orange","mugi24-13.png"],["Luffy · Gear 4","mugi24-14.png"],["Luffy · Gear 5","mugi24-15.png"],["Zoro · East Blue","mugi24-16.png"],["Robin · Avant ellipse","mugi24-17.png"],["Nami · Nouveau Monde","mugi24-18.png"],["Franky · Water Seven","mugi24-19.png"],["Brook · Vivant","mugi24-20.png"],["Zoro · Wano","mugi24-21.png"],["Usopp · Sogeking","mugi24-22.png"]]
+const fig20=(id,small=false)=>'<span class="cut20"><img '+(small?'loading="lazy"':'')+' alt="'+crew20[id][0]+'" src="'+crew20[id][1]+'"></span>'
 const size23=()=>[0,1,2].includes(prefs20.size)?prefs20.size:1
 const hero21=i=>crew20[i][0].split(' · ')[0]
 const forms21=name=>crew20.map((_,i)=>i).filter(i=>hero21(i)===name)
@@ -695,7 +695,7 @@ try{const p=JSON.parse(localStorage.getItem('atlas.crew22'));if(p&&['auto','fix'
 function paint20(){
  const box=document.getElementById('cast20');if(!box)return
  const {mode,pair,speed}=prefs20
- box.innerHTML=mode==='off'?'':pair.map((id,k)=>'<div class="wing20 w'+k+'" style="--span23:'+ [66,88,98][size23()]+'%;--height23:'+ [42,56,68][size23()]+'vh;--limit23:'+ (id===19?[320,460,540]:id===9?[410,535,620]:[520,710,870])[size23()]+'px">'+fig20(id)+'</div>').join('')
+ box.innerHTML=mode==='off'?'':pair.map((id,k)=>'<div class="wing20 w'+k+'" style="--span23:'+ [66,88,98][size23()]+'%;--height23:'+ [42,56,68][size23()]+'vh;--limit23:'+ ([520,710,870])[size23()]+'px">'+fig20(id)+'</div>').join('')
 }
 function start20(){
  if(typeof window==='undefined'||!window.matchMedia)return
