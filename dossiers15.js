@@ -684,17 +684,17 @@ const name19=k=>k===1?'Romance Dawn':stops19[k]
 const ids19=k=>filter18((a,i)=>group19(i)===k)
 const range19=ids=>'Ch. '+ids[0]+(ids.length>1?' – '+ids.at(-1):'')
 const norm19=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim()
-const crew20=[["Luffy · Débuts","crew0.png"],["Zoro · Nouveau Monde","crew1.png"],["Nami · East Blue","crew2.png"],["Robin · Nouveau Monde","crew3.png"],["Chopper · Drum","crew4.png"],["Franky · BF-37","crew5.png"],["Brook · Soul King","crew6.png"],["Chopper · Nouveau Monde","crew7.png"],["Sanji · Costume noir","crew8.png"],["Usopp · Nouveau Monde","crew9.png"],["Jinbe · Timonier","crew10.png"],["Sanji · Stealth Black","crew11.png"],["Luffy · Gear 2","crew12.png"],["Usopp · Tenue orange","crew13.png"],["Luffy · Gear 4","crew14.png"],["Luffy · Gear 5","crew15.png"],["Zoro · East Blue","crew16.png"],["Robin · Alabasta","crew17.png"],["Nami · Nouveau Monde","crew18.png"],["Franky · Water Seven","crew19.png"],["Brook · Vivant","crew20.png"],["Jinbe · Jeunesse","crew21.png"],["Usopp · Sogeking","crew22.png"],["Sanji · Ifrit Jambe","crew23.png"],["Chopper · Monster Point","crew24.png"],["Zoro · Wano","crew25.png"]]
-const fig20=(id,small=false)=>'<span class="cut20"><img '+(small?'loading="lazy"':'')+' alt="'+crew20[id][0]+'" src="'+crew20[id][1]+'"></span>'
+const crew20=[["Luffy · Débuts","crew0.png"],["Zoro · Nouveau Monde","crew1.png"],["Nami · East Blue","crew2.png"],["Robin · Nouveau Monde","crew3.png"],["Chopper · Drum","crew4.png"],["Franky · BF-37","crew5.png"],["Brook · Soul King","crew6.png"],["Chopper · Nouveau Monde","crew7.png"],["Sanji · Costume noir","crew8.png"],["Usopp · Lance-pierre","crew9.png"],["Jinbe · Timonier","crew10.png"],["Sanji · Stealth Black","crew11.png"],["Luffy · Gear 2","crew12.png"],["Usopp · Tenue orange","crew13.png"],["Luffy · Gear 4","crew14.png"],["Luffy · Gear 5","crew15.png"],["Zoro · East Blue","crew16.png"],["Robin · Avant ellipse","crew17.png"],["Nami · Nouveau Monde","crew18.png"],["Franky · Water Seven","crew19.png"],["Brook · Vivant","crew20.png"],["Zoro · Wano","crew21.png"],["Usopp · Sogeking","crew22.png"]]
+const fig20=(id,small=false)=>'<span class="cut20" style="max-width:'+([14,15,20].includes(id)?410:[19].includes(id)?235:360)+'px"><img '+(small?'loading="lazy"':'')+' alt="'+crew20[id][0]+'" src="'+crew20[id][1]+'"></span>'
 const hero21=i=>crew20[i][0].split(' · ')[0]
 const forms21=name=>crew20.map((_,i)=>i).filter(i=>hero21(i)===name)
 let selected21='Luffy'
 let prefs20={mode:'auto',pair:[0,1],speed:20},timer20
-try{const p=JSON.parse(localStorage.getItem('atlas.crew21'));if(p&&['auto','fix','off'].includes(p.mode)&&[10,20,45].includes(p.speed)&&p.pair.length===2&&p.pair[0]!==p.pair[1]&&p.pair.every(i=>Number.isInteger(i)&&crew20[i]))prefs20=p}catch{}
+try{const p=JSON.parse(localStorage.getItem('atlas.crew22'));if(p&&['auto','fix','off'].includes(p.mode)&&[10,20,45].includes(p.speed)&&p.pair.length===2&&p.pair[0]!==p.pair[1]&&p.pair.every(i=>Number.isInteger(i)&&crew20[i]))prefs20=p}catch{}
 function paint20(){
  const box=document.getElementById('cast20');if(!box)return
  const {mode,pair,speed}=prefs20
- box.innerHTML=mode==='off'?'':pair.map((id,k)=>'<div class="wing20 w'+k+'" style="--art20:'+([4,7].includes(id)?26:id===13?40:43)+'vh">'+fig20(id)+'</div>').join('')
+ box.innerHTML=mode==='off'?'':pair.map((id,k)=>'<div class="wing20 w'+k+'" style="--art20:'+([4,7].includes(id)?26:[14,15,20].includes(id)?60:id===13?40:43)+'vh">'+fig20(id)+'</div>').join('')
 }
 function start20(){
  if(typeof window==='undefined'||!window.matchMedia)return
@@ -709,7 +709,7 @@ function start20(){
 function settings20(){
  const {mode,pair,speed}=prefs20
  const opt=(key,v,l,on)=>'<button data-'+key+'="'+v+'" aria-pressed="'+on+'">'+l+'</button>'
- return '<div class="modes20">'+['Défilement','Duo fixe','Masquer'].map((l,i)=>opt('mode20',['auto','fix','off'][i],l,mode===['auto','fix','off'][i])).join('')+'</div>'+(mode==='auto'?'<p>Toutes les formes · pour comparer, passe en Duo fixe. Changement toutes les</p>'+[10,20,45].map(v=>opt('speed20',v,v+' s',v===speed)).join(''):mode==='off'?'':'<p>Choisis un côté, puis un portrait. Compare deux formes ou compose ton duo.</p>'+pair.map((v,i)=>opt('side20',i,(i?'Droite · ':'Gauche · ')+crew20[v][0],side20===i)).join('')+'<button data-flip20>⇄ Inverser</button><p>Personnage et formes</p>'+[...new Set(crew20.map((_,i)=>hero21(i)))].map(h=>opt("hero21",h,h,h===selected21)).join("")+'<div class="grid20">'+forms21(selected21).map(i=>[i,crew20[i][0]]).map(([i,name])=>'<button aria-label="'+name+'" data-id20="'+i+'" aria-pressed="'+(pair[side20]===i)+'" '+(pair[1-side20]===i?'disabled':'')+'>'+fig20(i,true)+name+'</button>').join('')+'</div><button data-compare21>Comparer deux formes de '+selected21+'</button>'+(selected21==='Luffy'?'<button data-gears21>Gear 4 ↔ Gear 5</button>':''))
+ return '<div class="modes20">'+['Défilement','Duo fixe','Masquer'].map((l,i)=>opt('mode20',['auto','fix','off'][i],l,mode===['auto','fix','off'][i])).join('')+'</div>'+(mode==='auto'?'<p>Toutes les formes · pour comparer, passe en Duo fixe. Changement toutes les</p>'+[10,20,45].map(v=>opt('speed20',v,v+' s',v===speed)).join(''):mode==='off'?'':'<p>Choisis un côté, puis un portrait. Compare deux formes ou compose ton duo.</p>'+pair.map((v,i)=>opt('side20',i,(i?'Droite · ':'Gauche · ')+crew20[v][0],side20===i)).join('')+'<button data-flip20>⇄ Inverser</button><p>Personnage et formes</p>'+[...new Set(crew20.map((_,i)=>hero21(i)))].map(h=>opt("hero21",h,h,h===selected21)).join("")+'<div class="grid20">'+forms21(selected21).map(i=>[i,crew20[i][0]]).map(([i,name])=>'<button aria-label="'+name+'" data-id20="'+i+'" aria-pressed="'+(pair[side20]===i)+'" '+(pair[1-side20]===i?'disabled':'')+'>'+fig20(i,true)+name+'</button>').join('')+'</div>'+(forms21(selected21).length>1?'<button data-compare21>Comparer deux formes de '+selected21+'</button>':'')+(selected21==='Luffy'?'<button data-gears21>Gear 4 ↔ Gear 5</button>':''))
 }
 let side20=0
 document.addEventListener('click',e=>{
@@ -720,10 +720,10 @@ document.addEventListener('click',e=>{
  if(a.side20){side20=+a.side20}
  if(a.hero21)selected21=a.hero21
  if(a.gears21!==undefined){prefs20.pair=[14,15];selected21='Luffy'}
- if(a.compare21!==undefined){const ids=forms21(selected21);prefs20.pair=[ids[0],ids.at(-1)]}
+ if(a.compare21!==undefined&&forms21(selected21).length>1){const ids=forms21(selected21);prefs20.pair=[ids[0],ids.at(-1)]}
  if(a.flip20!==undefined)prefs20.pair.reverse()
  if(a.id20&&+a.id20!==prefs20.pair[1-side20])prefs20.pair[side20]=+a.id20
- try{localStorage.setItem('atlas.crew21',JSON.stringify(prefs20))}catch{}
+ try{localStorage.setItem('atlas.crew22',JSON.stringify(prefs20))}catch{}
  btn.closest('.options20').innerHTML=settings20();start20()
 })
 document.addEventListener('click',e=>{
